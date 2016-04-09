@@ -1,3 +1,6 @@
+This project uses a lot of different kinds of technologies. In order to make getting started easier we provide a learning roadmap which covers the major technological building blocks of the solution.
+
+
 Gulp
 ===
 Streaming build server which we use for doing tasks like:
@@ -55,6 +58,13 @@ JavaScript test framework running on Node.js and the browser.
 
 Brief introduction: [The mocha website](http://mochajs.org/)
 Deeper dive: TBD
+
+Git
+===
+A distributed version control system
+
+Brief introduction: [Interactive learning](https://try.github.io/levels/1/challenges/1)
+Deeper dive: [The git book (free)](https://git-scm.com/book/en/v2)
 
 Editors
 =======
