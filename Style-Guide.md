@@ -2,7 +2,7 @@
 
 This article outlines the general style and coding expectations for folks who want to contribute to the library. As with everything related to the project it will evolve as we grow and learn.
 
-* (TypeScript guide)[http://www.typescriptlang.org/docs/handbook/writing-declaration-files.html]
+* [TypeScript guide](http://www.typescriptlang.org/docs/handbook/writing-declaration-files.html)
 * Code should have test coverage
 * Submitted code will be tested using lint and test commands, if either fail the PR will be rejected
 * Code should be commented using the JSDoc syntax where appropriate. Include inline code comments where needed to explain potentially confusing code
