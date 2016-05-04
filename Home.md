@@ -2,10 +2,6 @@
 
 # SharePoint Patterns and Practices Core Component Wiki #
 
-Table of contents
---------------------
-[[Learning roadmap]]
+_Produce a modular, flexible, and developer focused JavaScript library simplifying interaction with SharePoint._
 
-[[Style Guide]]
-
-[[Install and Use]]
+This project sets out to create a reusable client library similar to the [PnP CSOM CORE](https://github.com/OfficeDev/PnP-Sites-Core) developed for use with managed code. Our focus is on providing a clean, easy to understand API that simplifies interaction with SharePoint. Whether you are looking to [[Install and Use]] the library or [[Contribute]] we look forward to working with you.
