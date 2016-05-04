@@ -17,6 +17,9 @@ You can also import parts of the library into your project to use them directly:
 
 `import { objectIsNull } from "sp-pnp-js/lib/utils/args";`
 
+`let b = objectIsNull(null); //true`
+
+
 
 
 
