@@ -1,5 +1,10 @@
-- ####[[Home]]
-    - #####Getting Started
-    
-    - [[Contribute]]
-    - asdfa 
+####[[Home]]
+#####Getting Started
+- [[Getting Started]]
+- [[Learning Roadmap]]
+- [[Install and Use]]
+
+#####Contribute
+- [[Contribute]]
+- [[Library Design Goals]]
+- [[Style Guide]]
