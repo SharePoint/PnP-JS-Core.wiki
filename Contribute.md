@@ -9,10 +9,14 @@ This is a work in progress and very much dependent on community input. To have y
 5. Document your commits and PRs - this helps the core team understand your changes and what they need to test/review.
 6. Work to keep PRs simple, aim to solve specific problems with each PR.
 
-### Looking for Issues? ###
+### Looking for Opportunities to help? ###
 
 Please check the [issues list](https://github.com/OfficeDev/PnP-JS-Core/issues) and look for the label "help wanted".
 
 ### Need a code review? ###
 
 You can submit a PR and ask for a code review and members of the team will be happy to review your work and provide suggestions.
+
+### Have Questions? ###
+
+Reach out to the team on the Yammer group or in gitter and we can get you sorted!
