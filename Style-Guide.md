@@ -7,3 +7,5 @@ This article outlines the general style and coding expectations for folks who wa
 * Submitted code will be tested using lint and test commands, if either fail the PR will be rejected
 * Code should be commented using the JSDoc syntax where appropriate. Include inline code comments where needed to explain potentially confusing code
 
+## Naming standards
+Interfaces are prefixed with I to re-use the naming standard used in the SharePoint Framework. I.e ```IWeb```
