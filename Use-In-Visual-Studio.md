@@ -11,7 +11,7 @@ Once logged in, you can click on Clone to get a local copy of a repository. You 
 
 If you go to Local Git Repositories and select Clone there, you can add the URL of the Git repository for the PnP-JS-Core project. 
 
-![Cloning the Git Repository](../images/clone-repo.png)
+![Cloning the Git Repository](images/clone-repo.png)
 
 In our case that is https://github.com/OfficeDev/PnP-JS-Core.git which you can copy from the handy link copy button on the repository page, or you can simply add ".git" on to the end of the URL of the repo. After you paste the URL the local repository address is updated automatically.
 
