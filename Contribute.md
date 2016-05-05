@@ -19,4 +19,4 @@ You can submit a PR and ask for a code review and members of the team will be ha
 
 ### Have Questions? ###
 
-Reach out to the team on the Yammer group or in gitter and we can get you sorted!
+Reach out to the team on the [Yammer group](http://aka.ms/officedevpnpsigjavascriptyammer) or in [gitter](https://gitter.im/OfficeDev/PnP-JS-Core) and we can get you sorted!
