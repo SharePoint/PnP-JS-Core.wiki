@@ -3,7 +3,7 @@ This page seeks to setup some design goals for the project. As with everything t
 Goal|Description|Weight
 ----|----|----
 Framework Agnostic|Library should work with any current or future framework by limiting dependencies remaining generic|10
-Module Agnostic|We are targeting the UMD module format to ensure our library can be consumed in the most ways possible|10
+Module Agnostic|We are targeting the UMD module format to ensure our library can be consumed easily|10
 Single Entry|Desirable to import the library and be able to operate on the core object without instantiating an instance|10
 es5 For dist|For the dist packages we are currently targeting es5 to ensure the widest support|8
 Mindful of size|We want to ensure we are feature rich, while balancing the total size of the library|6
