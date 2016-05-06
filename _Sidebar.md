@@ -3,6 +3,7 @@
 - [[Getting Started]]
 - [[Learning Roadmap]]
 - [[Install and Use]]
+- [[Live Samples]]
 
 #####Contribute
 - [[Contribute]]
