@@ -4,8 +4,8 @@ This article outlines the general style and coding expectations for folks who wa
 
 * Refer to the [TypeScript style guide](http://www.typescriptlang.org/docs/handbook/writing-declaration-files.html) for general code guidance
 * Code should have test coverage
-* Submitted code will be tested using lint and test commands, if either fail the PR will be rejected
+* Submitted code will be tested using lint and test commands; if either fail the PR will be rejected
 * Code should be commented using the JSDoc syntax where appropriate. Include inline code comments where needed to explain potentially confusing code
 
 ## Naming standards
-Interfaces are prefixed with I to re-use the naming standard used in the SharePoint Framework. I.e ```IWeb```
+Interfaces are prefixed with 'I' to re-use the naming standard used in the SharePoint Framework, e.g. ```IWeb```.
