@@ -34,6 +34,7 @@ Deeper dive: TBD
 TypeScript
 ==========
 A typed superset of JavaScript that compiles to plain JavaScript.
+It introduces strong typing, classes and interfaces as well as modules, and allows us to use features of the next version of JavaScript.
 
 The reason the project is built on TypeScript instead of vanilla JavaScript is ???
 
