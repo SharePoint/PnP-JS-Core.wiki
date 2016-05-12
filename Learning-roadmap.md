@@ -5,11 +5,11 @@ Gulp
 ===
 Streaming build server which we use for doing tasks like:
  * Compiling typescript, minifying the compiled gulpjs
- * Linting - I.e checking code for styleistic errors
+ * Linting - i.e. checking code for stylistic errors
  * Build the [typings]() definitions
  * Building the project as a whole
  * Test runner for our mocha tests
- * Starting a httpserver to serve a copy of the project on your dev machine
+ * Starting a HTTP server to host a copy of the project on your dev machine
 
 Brief introduction: http://gulpjs.com/
 
