@@ -3,13 +3,15 @@ This project uses a lot of different kinds of technologies. In order to make get
 
 Gulp
 ===
-Streaming build server which we use for doing tasks like:
+Gulp is a streaming build server which we use for doing tasks like:
  * Compiling typescript, minifying the compiled gulpjs
  * Linting - i.e. checking code for stylistic errors
  * Build the [typings]() definitions
  * Building the project as a whole
  * Test runner for our mocha tests
  * Starting a HTTP server to host a copy of the project on your dev machine
+
+You can think of Gulp as doing the same job as msbuild or make, except that the commands are written using JavaScript.
 
 Brief introduction: http://gulpjs.com/
 
