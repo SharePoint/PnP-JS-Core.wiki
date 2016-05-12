@@ -19,7 +19,8 @@ Deeper dive: [5 hour pluralsight course from John Papa](https://app.pluralsight.
 
 Node-js
 =======
-Let's us run JavaScript serverside.
+Let's us run JavaScript server-side. A lot of the tools we use depend on Node. It has a sophisticated package management
+tool called npm (node package manager).
 
 We use node for tasks like:
   * Running our automated test suite
