@@ -23,7 +23,7 @@ Unsure where to begin with working on the project? This guide is designed to get
 
 8. Install the gulp command line globally by typing the following code in your console `npm install -g gulp-cli`
 
-9. Now we need to fork and clone the git repository. This can be done using your [console](https://help.github.com/articles/fork-a-repo/) or using your preferred method.
+9. Now we need to fork and clone the git repository. This can be done using your [console](https://help.github.com/articles/fork-a-repo/) (command: `git clone https://github.com/OfficeDev/PnP-JS-Core.git`) or using your preferred Git GUI tool.
 
 10. Once you have the code locally, navigate to the root of the project in your console. Type the following commands:
 	1. `npm install` - installs all of the npm package dependencies (may take awhile the first time)
