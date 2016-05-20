@@ -22,7 +22,7 @@ You can also import parts of the library into your project to use them directly:
 
 # From a Script Editor WebPart
 
-1. **Download pnp.js from hete ???
+1. **Download pnp.js from here ???
 
 2. **Upload pnp.js to your site. In this example we will upload it to a  library called "Style Library"
 
