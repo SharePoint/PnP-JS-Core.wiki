@@ -20,7 +20,7 @@ You can also import parts of the library into your project to use them directly:
 `let b = objectIsNull(null); //true`
 
 
-
+# From a Script Editor WebPart
 
 
 
