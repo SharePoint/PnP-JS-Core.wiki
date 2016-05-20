@@ -22,9 +22,9 @@ You can also import parts of the library into your project to use them directly:
 
 # From a Content Editor WebPart (untested script)
 
-1. **Download pnp.js from here ???
+1. Download pnp.js from here ???
 
-2. **Upload pnp.js to your site. In this example we will upload it to a  library called "Style Library"
+2. Upload pnp.js to your site. In this example we will upload it to a  library called "Style Library"
 
 3. Add a new file called pnptest.html to the same library with the following content.
 
@@ -36,9 +36,9 @@ You can also import parts of the library into your project to use them directly:
 
 `</div>`
 
-3. Add a new file called testpnp.pnptest.js to the same library with the following content.
+3. Add a new file called pnptest.js to the same library with the following content.
 
-4. Add a Content Editor WebPart to a page within the site/
+4. Add a Content Editor WebPart to a page within the site
 
 5. ** Set the url of the content editor webpart to "{PathToYourSite}/Style%20Library/pnptest.html"
 
