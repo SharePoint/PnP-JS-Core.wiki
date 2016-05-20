@@ -20,21 +20,31 @@ You can also import parts of the library into your project to use them directly:
 `let b = objectIsNull(null); //true`
 
 
-# From a Script Editor WebPart
+# From a Content Editor WebPart (untested script)
 
 1. **Download pnp.js from here ???
 
 2. **Upload pnp.js to your site. In this example we will upload it to a  library called "Style Library"
 
-3. Add a new file called testpnp.html to the same library with the following content.
+3. Add a new file called pnptest.html to the same library with the following content.
 
-`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/pnp/pnp.js"></script>`
+`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/pnp.js"></script>`
 
-`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/pnp/pnptest.js"></script>`
+`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/pnptest.js"></script>`
 
 `<div id="main">`
 
 `</div>`
+
+3. Add a new file called testpnp.pnptest.js to the same library with the following content.
+
+4. Add a Content Editor WebPart to a page within the site/
+
+5. ** Set the url of the content editor webpart to "{PathToYourSite}/Style%20Library/pnptest.html"
+
+
+
+
 
 
 
