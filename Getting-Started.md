@@ -1,5 +1,7 @@
 *IMPORTANT NOTE! this library is not  production yet.  The APIs are subject to change radically between now and v1.0.0 as well as how to use it, deploy it, etc.*
 
+This article describes how to get started contributing to the pnp.js library. If you are just interested in trying out the library see [[Install and Use]].
+
 Unsure where to begin with working on the project? This guide is designed to get you up and working quickly.
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/) - this is the development environment we will use. It is similar to a light-weight Visual Studio designed for each editing of client file types such as .ts and .js. (Note that if you prefer you can [use Visual Studio](Use-In-Visual-Studio)).
