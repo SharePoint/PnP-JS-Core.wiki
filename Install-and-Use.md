@@ -36,7 +36,7 @@ You can also import parts of the library into your project to use them directly:
 
 `</div>`
 
-3. Add a new file called pnptest.js to the same library with the following content:
+4. Add a new file called pnptest.js to the same library with the following content:
 
 `$pnp.sp.web.select("Title").get()`
 
@@ -52,9 +52,11 @@ You can also import parts of the library into your project to use them directly:
       
  `});`
 
-4. Add a Content Editor WebPart to a page within the site
+5. Add a Content Editor WebPart to a page within the site
 
-5. ** Set the url of the content editor webpart to "{PathToYourSite}/Style%20Library/pnptest.html"
+6. ** Set the url of the content editor webpart to "{PathToYourSite}/Style%20Library/pnptest.html"
+
+7. Open the page in chrome, and the webpart should display the title of your site.
 
 
 
