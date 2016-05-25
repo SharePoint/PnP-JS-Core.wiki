@@ -56,7 +56,23 @@ You can also import parts of the library into your project to use them directly:
 
 6. ** Set the url of the content editor webpart to "{PathToYourSite}/Style%20Library/pnptest.html"
 
-7. Open the page in chrome, and the webpart should display the title of your site.
+7. Open the page in chrome, and the webpart will display the Title of your site.
+
+The page will throw an error if you view it in Internet Explorer at this point because Internet Explorer does not support the fetch protocol or es6 promises, both of which are used by pnp.js.
+
+To remedy this we must include polyfills for these.
+
+8. Download the es6-promises polyfill from https://github.com/stefanpenner/es6-promise???? and upload it to your style library.
+9. Download thefetch polyfill from https://github.com/github/fetch???? and upload it to your style library.
+
+10. Add the following two lines to the beginning of pnptest.html:
+`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/es6-promise.min.js"></script>`
+`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/fetch.js"></script>`
+
+Now if you open the page in Internet Explorer, the webpart will display the site Title.
+
+
+
 
 
 
