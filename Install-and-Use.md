@@ -66,6 +66,7 @@ To remedy this we must include polyfills for these.
 9. Download thefetch polyfill from https://github.com/github/fetch???? and upload it to your style library.
 
 10. Add the following two lines to the beginning of pnptest.html:
+
 `<script type="text/javascript" src="{PathToYourSite}/Style%20Library/es6-promise.min.js"></script>`
 `<script type="text/javascript" src="{PathToYourSite}/Style%20Library/fetch.js"></script>`
 
