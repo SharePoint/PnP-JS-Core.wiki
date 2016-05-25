@@ -20,7 +20,7 @@ You can also import parts of the library into your project to use them directly:
 `let b = objectIsNull(null); //true`
 
 
-# From a Content Editor WebPart (untested script)
+# From a Content Editor WebPart.
 
 1. Download pnp.js from here ???
 
