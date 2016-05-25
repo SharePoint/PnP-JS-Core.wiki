@@ -67,9 +67,8 @@ To remedy this we must include polyfills for these.
 
 10. Add the following two lines to the beginning of pnptest.html:
 
-`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/es6-promise.min.js"></script>`
-
-`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/fetch.js"></script>`
+`    <script type="text/javascript" src="{PathToYourSite}/Style%20Library/es6-promise.min.js"></script>`
+    `<script type="text/javascript" src="{PathToYourSite}/Style%20Library/fetch.js"></script>`
 
 Now if you open the page in Internet Explorer, the webpart will display the site Title.
 
