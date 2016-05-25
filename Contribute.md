@@ -8,6 +8,7 @@ This is a work in progress and very much dependent on community input. To have y
 4. “use strict”; - include this directive at the top of all your files. This helps catch some [common issues](http://stackoverflow.com/questions/1335851/what-does-use-strict-do-in-javascript-and-what-is-the-reasoning-behind-it) and throws errors in situations that would otherwise be allowed.
 5. Document your commits and PRs - this helps the core team understand your changes and what they need to test/review.
 6. Work to keep PRs simple, aim to solve specific problems with each PR.
+7. Ensure you test your work, at a minimum it must lint and build or your PR will not be accepted as-is. If you are stuck on a particular bug note that in the PR submissions and others can help out.
 
 ### Looking for Opportunities to help? ###
 
