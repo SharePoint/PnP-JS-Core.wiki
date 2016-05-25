@@ -1,6 +1,6 @@
 ####[[Home]]
 #####Getting Started
-- [[Getting Started Contributing]]
+- [[Getting Started]]
 - [[Learning Roadmap]]
 - [[Install and Use]]
 - [[Live Samples]]
