@@ -37,13 +37,13 @@ You can also import parts of the library into your project to use them directly:
 `</div>`
 
 3. Add a new file called pnptest.js to the same library with the following content:
-`$pnp.sp.web.select("Title").get()`
-`.then(function(data){`
-    `document.getElementById("main").innerText=data.Title;`
-    `})`
-`.catch(function(data){`
-     `document.getElementById("main").innerText=data;   `
- `});`
+`$pnp.sp.web.select("Title").get()
+.then(function(data){
+    document.getElementById("main").innerText=data.Title;
+    })
+.catch(function(data){
+     document.getElementById("main").innerText=data;   
+ });`
 
 4. Add a Content Editor WebPart to a page within the site
 
