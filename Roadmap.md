@@ -11,5 +11,6 @@ Like all things related to this endeavor nothing is set in stone. We will be res
   - Fix issues reported for V 1
   - Reduce use of "any" where possible
   - Improved debugging experience for library developers
+  - Add ability to test within SharePoint, increase test coverage
   - List Items iterator to allow processing of "all items" for aggregate type operations
   - Ideas from community!!
