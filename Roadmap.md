@@ -6,6 +6,7 @@ Like all things related to this endeavor nothing is set in stone. We will be res
   - Support for all core SP REST operations
   - Set of common utility methods
   - Support to help configure, log, and use local storage in consuming applications
+
 * V 1.1.0 - Target: TBD
   - Fix issues reported for V 1
   - Reduce use of "any" where possible
