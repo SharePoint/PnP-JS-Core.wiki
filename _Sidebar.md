@@ -12,7 +12,7 @@
 
 #####Resources
 - [[SharePoint Framework Resources]]
-- [[links]]
+- [[Links]]
 
 #####About
 - [[Vision]]
