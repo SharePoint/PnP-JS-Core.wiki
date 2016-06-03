@@ -1,0 +1,11 @@
+This page is a collection of links to our various resources, added to help everyone find things easily. Please update (or let us know) if a link is out of date or missing.
+
+[PnP JS Core Library Repo (here)](https://github.com/OfficeDev/PnP-JS-Core)
+
+[Yammer Group](http://aka.ms/OfficeDevPnPSIGJavaScriptYammer)
+
+[Gitter](https://gitter.im/OfficeDev/PnP-JS-Core)
+
+[npm package](https://www.npmjs.com/package/sp-pnp-js)
+
+[Samples Add-In](https://github.com/OfficeDev/PnP/tree/master/Samples/SharePoint.pnp-js-core)
