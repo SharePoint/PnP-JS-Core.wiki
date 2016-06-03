@@ -17,4 +17,4 @@
 #####About
 - [[Vision]]
 - [[Roadmap]]
-- [[Changelog]]
+- [[Change Log]]
