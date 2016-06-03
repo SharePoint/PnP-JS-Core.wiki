@@ -6,7 +6,9 @@ Welcome! If you are new to the library you might want to check out the [[getting
 
 ## What's this all about?
 
-The SharePoint Client Development Special Interest Group (SIG) was started under the larger PnP organization to provide folks with a desire to learn more about the upcoming SP Fx and client development a place to interact with their peers. This is the first of likely many SIGs within the PnP org and as such we will learn and evolve as we grow. Let us know what you think!
+The SharePoint Client Development Special Interest Group (SIG) was started under the larger PnP organization to provide folks with a desire to learn more about the upcoming SP Fx and client development a place to interact with their peers. This is the first of likely many SIGs within the PnP org and as such we will learn and evolve as we grow.
+
+The SIG is tasked with developing this library contained in this repo, generating guidance on SharePoint client side development practices, and creating samples across the various development scenarios.
 
 ## The Team
 
