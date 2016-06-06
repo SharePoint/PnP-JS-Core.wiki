@@ -1,4 +1,4 @@
-This is a work in progress and very much dependent on community input. To have your voice heard please join us in the Yammer group!
+There are three main ways to contribute: fixing an existing issues, providing a small enhancement, or adding significant functionality to the library. While all are welcome if you plan to create a large PR please reach out before you get started. We want to ensure that we avoid duplicating efforts and that your work will align to our roadmap and needs. All ideas are welcome for discussion!
 
 ### General Guidelines ###
 
