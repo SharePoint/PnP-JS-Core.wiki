@@ -19,10 +19,13 @@ You can also import parts of the library into your project to use them directly:
 
 `let b = objectIsNull(null); //true`
 
+# Using requirejs
+
+Please see the [sample visual studio project](https://github.com/OfficeDev/PnP-JS-Core/wiki/files/TypeScriptHTMLApp1.zip) for an example using requirejs.
 
 # From a Content Editor WebPart.
 
-1. Download pnp.js from here ???
+1. Download [pnp.js](https://github.com/OfficeDev/PnP-JS-Core/blob/master/dist/pnp.js)
 
 2. Upload pnp.js to your site. In this example we will upload it to a  library called "Style Library"
 
