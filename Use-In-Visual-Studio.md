@@ -45,12 +45,3 @@ Now you can start making changes. You should sync your local repository with you
 When you are ready to submit your changes, go to the Github page for your forked repository and click on the inviting green "New pull request" button. You will need to give the pull request a title and you also get to write a letter to the maintainers where you have an opportunity to explain what you have done, possibly in the hope of persuading them in the event that they are dubious about your changes.
 
 Once your pull request is submitted it is just a case of waiting for a maintainer to look at your pull request. They may just accept the pull request, ask for clarification or changes, or possibly even reject it (although this is unlikely). You can see the status of outstanding pull requests by clicking on the button on the Github page for the repository.
-
-##More Information##
-
-Get started with the [Quick Start Guide](getting-started.md).
-
-See how to [install the library in your project](getpnp.md).
-
-[Learn about the API](api/readme.md).
-

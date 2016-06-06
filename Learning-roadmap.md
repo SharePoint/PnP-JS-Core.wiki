@@ -3,13 +3,15 @@ This project uses a lot of different kinds of technologies. In order to make get
 
 Gulp
 ===
-Streaming build server which we use for doing tasks like:
+Gulp is a streaming build server which we use for doing tasks like:
  * Compiling typescript, minifying the compiled gulpjs
- * Linting - I.e checking code for styleistic errors
+ * Linting - i.e. checking code for stylistic errors
  * Build the [typings]() definitions
  * Building the project as a whole
  * Test runner for our mocha tests
- * Starting a httpserver to serve a copy of the project on your dev machine
+ * Starting a HTTP server to host a copy of the project on your dev machine
+
+You can think of Gulp as doing the same job as msbuild or make, except that the commands are written using JavaScript.
 
 Brief introduction: http://gulpjs.com/
 
@@ -17,7 +19,8 @@ Deeper dive: [5 hour pluralsight course from John Papa](https://app.pluralsight.
 
 Node-js
 =======
-Let's us run JavaScript serverside.
+Let's us run JavaScript server-side. A lot of the tools we use depend on Node. It has a sophisticated package management
+tool called npm (node package manager).
 
 We use node for tasks like:
   * Running our automated test suite
@@ -31,6 +34,7 @@ Deeper dive: TBD
 TypeScript
 ==========
 A typed superset of JavaScript that compiles to plain JavaScript.
+It introduces strong typing, classes and interfaces as well as modules, and allows us to use features of the next version of JavaScript.
 
 The reason the project is built on TypeScript instead of vanilla JavaScript is ???
 

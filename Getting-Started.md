@@ -1,8 +1,10 @@
 *IMPORTANT NOTE! this library is not  production yet.  The APIs are subject to change radically between now and v1.0.0 as well as how to use it, deploy it, etc.*
 
-Unsure where to begin with working on the project? This guide is designed to get you up and working quickly.
+This article describes how to get started contributing to the pnp.js library. If you are just interested in trying out the library, you should read the [[Install and Use]] article.
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/) - this is the development environment we will use. It is similar to a light-weight Visual Studio designed for each editing of client file types such as .ts and .js. (Note that if you prefer you can [use Visual Studio for editing and to manage Git](using-visual-studio.md) )
+Unsure where to begin with contributing to the project? This guide is designed to get you up and working quickly.
+
+1. Install [Visual Studio Code](https://code.visualstudio.com/) - this is the development environment we will use. It is similar to a light-weight Visual Studio designed for each editing of client file types such as .ts and .js. (Note that if you prefer you can [use Visual Studio](Use-In-Visual-Studio)).
 
 2. Install [Node JS](https://nodejs.org/en/download/) - this provides two key capabilities; the first is the nodejs server which will act as our development server (think iisexpress), the second is npm a package manager (think nuget).
 
@@ -23,7 +25,7 @@ Unsure where to begin with working on the project? This guide is designed to get
 
 8. Install the gulp command line globally by typing the following code in your console `npm install -g gulp-cli`
 
-9. Now we need to fork and clone the git repository. This can be done using your [console](https://help.github.com/articles/fork-a-repo/) or using your preferred method.
+9. Now we need to fork and clone the git repository. This can be done using your [console](https://help.github.com/articles/fork-a-repo/) (command: `git clone https://github.com/OfficeDev/PnP-JS-Core.git`) or using your preferred Git GUI tool.
 
 10. Once you have the code locally, navigate to the root of the project in your console. Type the following commands:
 	1. `npm install` - installs all of the npm package dependencies (may take awhile the first time)
@@ -31,8 +33,6 @@ Unsure where to begin with working on the project? This guide is designed to get
 
 11. Copy settings.example.js in the root of your project to settings.js. Edit settings.js to reflect your personal environment (usename, password, siteUrl, etc.).
 
-12. Type `gulp serve` and you should see the browser launch and an alert window display a random string of length 5.
+12. Type `gulp serve` and you should see the browser launch and a random string of length 5 will be displayed on the page. Also, you can copy the markup shown into a script editor web part in your test SharePoint site. Then use scratchpad.js locally to test/explore the API. You can uncomment any of the existing lines, or add your own. Save scratchpad.js and refresh your browser and you can see your changes (provided you use one of the supplied show methods). Be sure to keep gulp serve running locally so your changes can be read. Also note, you may have to allow "unsafe" scripts since you are serving from localhost to run the scratchpad.
 
 Because we are watching the files, any changes will be reflected in the served files after a new build is complete. You can point from a script tag in your SharePoint site to the http://localhost:3000 site to use the files. Any changes you make will be reflected thanks to the watched build.
-
-Please also review the [API Reference](api/readme.md) for details on using the various classes. As always if you see a problem with the documentation please open an issue or even better submit a pull request with an update! Thanks and enjoy the library!
