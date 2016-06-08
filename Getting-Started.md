@@ -1,5 +1,3 @@
-*IMPORTANT NOTE! this library is not  production yet.  The APIs are subject to change radically between now and v1.0.0 as well as how to use it, deploy it, etc.*
-
 This article describes how to get started contributing to the pnp.js library. If you are just interested in trying out the library, you should read the [[Install and Use]] article.
 
 Unsure where to begin with contributing to the project? This guide is designed to get you up and working quickly.
