@@ -1,6 +1,6 @@
 ## 1.0.1 - [blog post](http://blogs.msdn.microsoft.com/patrickrodgers/2016/06/13/pnp-jscore-1-0-1)
 
-* Added support for globally setting headers for all requests, which allows for back compat with unpacked SP 2013 on-premises.
+* Added support for globally setting headers for all requests, which allows for back compat with 2013 on-premises.
 * Fixed bug with add stylesheet utility method
 * Returned to generating a single .d.ts file for the entire library to resolve conflicts with inclusion of utility class defs in multiple definition files
 
