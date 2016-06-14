@@ -25,7 +25,7 @@ Unsure where to begin with contributing to the project? This guide is designed t
 
 9. Now we need to fork and clone the git repository. This can be done using your [console](https://help.github.com/articles/fork-a-repo/) (command: `git clone https://github.com/OfficeDev/PnP-JS-Core.git`) or using your preferred Git GUI tool.
 
-10. Once you have the code locally, navigate to the root of the project in your console. Type the following commands:
+10. Once you have the code locally, navigate to the root of the project in your console. Type the following command:
 	1. `npm install` - installs all of the npm package dependencies (may take awhile the first time). `typings install` - command is also automatically executed as post install command. This installs the required typings files as defined in typings.json 
 
 11. Copy settings.example.js in the root of your project to settings.js. Edit settings.js to reflect your personal environment (usename, password, siteUrl, etc.).
