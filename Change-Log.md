@@ -1,3 +1,12 @@
+## 1.0.2 - [blog post](http://blogs.msdn.microsoft.com/patrickrodgers/2016/06/23/pnp-jscore-1-0-2)
+
+* Added support for batching GET and POST requests
+* Added support for caching GET requests
+* Added the ability to pipe fetch headers on a per-get request basis
+* Added support for SP.RequestExecutor to enable use from provider hosted add-ins
+* Support for the item.getWopiFrameUrl method
+* Included the MSFT code of conduct on the readme
+
 ## 1.0.1 - [blog post](http://blogs.msdn.microsoft.com/patrickrodgers/2016/06/13/pnp-jscore-1-0-1)
 
 * Added support for globally setting headers for all requests, which allows for back compat with 2013 on-premises.
