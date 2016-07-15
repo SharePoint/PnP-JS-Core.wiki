@@ -9,3 +9,5 @@ This page is a collection of links to our various resources, added to help every
 [npm package](https://www.npmjs.com/package/sp-pnp-js)
 
 [Samples Add-In](https://github.com/OfficeDev/PnP/tree/master/Samples/SharePoint.pnp-js-core)
+
+[Register SharePoint Add-ins 2013](https://msdn.microsoft.com/en-us/library/office/jj687469.aspx)
