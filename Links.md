@@ -11,3 +11,5 @@ This page is a collection of links to our various resources, added to help every
 [Samples Add-In](https://github.com/OfficeDev/PnP/tree/master/Samples/SharePoint.pnp-js-core)
 
 [Register SharePoint Add-ins 2013](https://msdn.microsoft.com/en-us/library/office/jj687469.aspx)
+
+[Add-in permissions in SharePoint 2013](https://msdn.microsoft.com/en-us/library/office/fp142383.aspx)
