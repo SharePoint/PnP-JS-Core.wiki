@@ -65,8 +65,8 @@ The page will throw an error if you view it in Internet Explorer at this point b
 
 To remedy this we must include polyfills for these.
 
-8. Download the es6-promises polyfill from https://github.com/stefanpenner/es6-promise???? and upload it to your style library.
-9. Download thefetch polyfill from https://github.com/github/fetch???? and upload it to your style library.
+8. Download the **es6-promises** polyfill from https://github.com/stefanpenner/es6-promise and upload it to your style library.
+9. Download the **fetch** polyfill from https://github.com/github/fetch and upload it to your style library.
 
 10. Add the following two lines to the beginning of pnptest.html:
 
