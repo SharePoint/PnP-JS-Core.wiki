@@ -81,6 +81,6 @@ Editors
 =======
 Development of PnP-JS-Core does not require Visual Studio.
 Any text editor can be used. Of course Visual Studio and VS Code
-has great built in support for TypeScript giving youthings like,a
+has great built in support for TypeScript giving youthings like:
   * Intellisense
   * Integration with TSLint
