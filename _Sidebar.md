@@ -4,6 +4,7 @@
 - [[Learning Roadmap]]
 - [[Install and Use]]
 - [[Live Samples]]
+- [[Testing Against SharePoint]]
 
 #####Contribute
 - [[Contribute]]
