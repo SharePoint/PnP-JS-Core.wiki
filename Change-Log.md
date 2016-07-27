@@ -1,3 +1,10 @@
+## 1.0.3 - [blog post](http://blogs.msdn.microsoft.com/patrickrodgers/2016/07/27/pnp-jscore-1-0-3/)
+
+* Added support making requests from node to SharePoint
+* bug fixes
+* added test coverage
+* updated dist file headers
+
 ## 1.0.2 - [blog post](http://blogs.msdn.microsoft.com/patrickrodgers/2016/06/23/pnp-jscore-1-0-2)
 
 * Added support for batching GET and POST requests
