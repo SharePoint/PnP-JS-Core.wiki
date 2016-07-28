@@ -61,6 +61,8 @@ Please see the [sample visual studio project](https://github.com/OfficeDev/PnP-J
 
 7. Open the page in chrome, and the webpart will display the Title of your site.
 
+#Polyfill
+
 The page will throw an error if you view it in Internet Explorer at this point because Internet Explorer does not support the fetch protocol or es6 promises, both of which are used by pnp.js.
 
 To remedy this we must include polyfills for these.
