@@ -2,22 +2,28 @@
 
 1. **NPM Install**
 
-    `npm install sp-pnp-js --save`
+```
+npm install sp-pnp-js --save
+```
 
 2. **Import to TypeScript file**
 
-    `import pnp from "sp-pnp-js";`
+```javascript
+import pnp from "sp-pnp-js";
+```
 
 3. **Begin using the API**
 
-    `pnp.sp.web.get().then(...)`
-
+```javascript
+pnp.sp.web.get().then(...)
+```
 
 You can also import parts of the library into your project to use them directly:
 
-`import { objectIsNull } from "sp-pnp-js/lib/utils/args";`
-
-`let b = objectIsNull(null); //true`
+```javascript
+import { objectIsNull } from "sp-pnp-js/lib/utils/args";
+let b = objectIsNull(null); //true
+```
 
 # Using requirejs
 
@@ -31,29 +37,24 @@ Please see the [sample visual studio project](https://github.com/OfficeDev/PnP-J
 
 3. Add a new file called pnptest.html to the same library with the following content.
 
-`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/pnp.js"></script>`
+```HTML
+<script type="text/javascript" src="{PathToYourSite}/Style%20Library/pnp.js"></script>
+<script type="text/javascript" src="{PathToYourSite}/Style%20Library/pnptest.js"></script>
 
-`<script type="text/javascript" src="{PathToYourSite}/Style%20Library/pnptest.js"></script>`
-
-`<div id="main">`
-
-`</div>`
+<div id="main"></div>
+```
 
 4. Add a new file called pnptest.js to the same library with the following content:
 
-`$pnp.sp.web.select("Title").get()`
-
-`.then(function(data){`
-    
-    `document.getElementById("main").innerText=data.Title;`
-    
-    `})`
-    
-`.catch(function(data){`
-    
-     `document.getElementById("main").innerText=data;  `
-      
- `});`
+```javascript
+$pnp.sp.web.select("Title").get()
+.then(function(data){
+   document.getElementById("main").innerText=data.Title;
+})   
+.catch(function(data){  
+   document.getElementById("main").innerText=data;
+});
+```
 
 5. Add a Content Editor WebPart to a page within the site
 
@@ -72,8 +73,10 @@ To remedy this we must include polyfills for these.
 
 10. Add the following two lines to the beginning of pnptest.html:
 
-`    <script type="text/javascript" src="{PathToYourSite}/Style%20Library/es6-promise.min.js"></script>`
-    `<script type="text/javascript" src="{PathToYourSite}/Style%20Library/fetch.js"></script>`
+```HTML
+<script type="text/javascript" src="{PathToYourSite}/Style%20Library/es6-promise.min.js"></script>
+<script type="text/javascript" src="{PathToYourSite}/Style%20Library/fetch.js"></script>
+```
 
 Now if you open the page in Internet Explorer, the webpart will display the site Title.
 
