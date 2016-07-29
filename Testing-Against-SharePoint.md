@@ -23,7 +23,7 @@ Now that we have created an add-in registration we need to tell SharePoint what 
 4. Paste the below XML into the permissions request xml box and hit "Create"
 5. You should get a confirmation message.
 
-```
+```XML
   <AppPermissionRequests AllowAppOnlyPolicy="true">
     <AppPermissionRequest Scope="http://sharepoint/content/sitecollection" Right="FullControl" />
     <AppPermissionRequest Scope="http://sharepoint/social/tenant" Right="FullControl" />
