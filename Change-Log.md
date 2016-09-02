@@ -1,3 +1,8 @@
+## 1.0.4 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2016/09/02/pnp-jscore-1-0-4/)
+
+* batch.execute now returns a promise
+* bug fixes
+
 ## 1.0.3 - [blog post](http://blogs.msdn.microsoft.com/patrickrodgers/2016/07/27/pnp-jscore-1-0-3/)
 
 * Added support making requests from node to SharePoint
