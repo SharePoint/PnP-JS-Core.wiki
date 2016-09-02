@@ -1,6 +1,6 @@
 This articles will walk you through getting setup to execute the tests against SharePoint locally. These tests create a sub web and then run against that sub web, containing all the changes to that location. Currently the sub web is not automatically deleted but left for you to examine.
 
-In the below the token {site url} is understood to be the absolute URL to your site collection in which you would like to execute the tests. So if you have a site at https://mytenant.sharepoint.com/sites/pnptesting for example, substitute that anywhere you see the token {site url}. It is also expected you are a tenant admin for this site and can grant permissions to add-ins, please see the [updated process](https://msdn.microsoft.com/en-us/pnp_articles/how-to-provide-add-in-app-only-tenant-administrative-permissions-in-sharepoint-online) for trusting tenant/add-in only permissions. If this is not the case you can always [sign-up for a free developer account](http://dev.office.com/devprogram).
+In the below the token {site url} is understood to be the absolute URL to your site collection in which you would like to execute the tests. So if you have a site at https://mytenant.sharepoint.com/sites/pnptesting for example, substitute that anywhere you see the token {site url}. Likewise, {admin site url} is understood to be the tenant admin site, for example https://mytenant-admin.sharepoint.com. It is also expected you are a tenant admin for this site and can grant permissions to add-ins, please see the [updated process](https://msdn.microsoft.com/en-us/pnp_articles/how-to-provide-add-in-app-only-tenant-administrative-permissions-in-sharepoint-online) for trusting tenant/add-in only permissions. If this is not the case you can always [sign-up for a free developer account](http://dev.office.com/devprogram).
 
 ### Register An Add-In
 
@@ -15,9 +15,9 @@ Before you can begin running tests you need to register a low-trust add-in with 
 
 ### Grant Your Add-In Permissions
 
-Now that we have created an add-in registration we need to tell SharePoint what permissions it can use.
+Now that we have created an add-in registration we need to tell SharePoint what permissions it can use. Due to an update in SharePoint Online you now have to [register add-ins with certain permissions in the admin site](https://msdn.microsoft.com/en-us/pnp_articles/how-to-provide-add-in-app-only-tenant-administrative-permissions-in-sharepoint-online).
 
-1. Navigate to {site url}/_layouts/appinv.aspx
+1. Navigate to {admin site url}/_layouts/appinv.aspx
 2. Paste your client id from the above section into the Add Id box and click "Lookup"
 3. You should see the information populated into the form from the last section, if not ensure you have the correct id value
 4. Paste the below XML into the permissions request xml box and hit "Create"
