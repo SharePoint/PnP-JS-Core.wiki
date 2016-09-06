@@ -25,7 +25,7 @@ Now that we have created an add-in registration we need to tell SharePoint what 
 
 ```XML
   <AppPermissionRequests AllowAppOnlyPolicy="true">
-    <AppPermissionRequest Scope="http://sharepoint/content/sitecollection" Right="FullControl" />
+    <AppPermissionRequest Scope="http://sharepoint/content/tenant" Right="FullControl" />
     <AppPermissionRequest Scope="http://sharepoint/social/tenant" Right="FullControl" />
     <AppPermissionRequest Scope="http://sharepoint/search" Right="QueryAsUserIgnoreAppPrincipal" />
   </AppPermissionRequests>
@@ -39,7 +39,7 @@ Now that we have created an add-in registration we need to tell SharePoint what 
   - clientSecret: "The client secret you created"
   - siteUrl: "{site url}"
   - enableWebTests: true
-3. You can disable web tests at any time by setting enableWebTests to false, this can be helpful as they take a few minutes to run
+3. You can disable web tests at any time by setting enableWebTests to false in settings.js, this can be helpful as they take a few minutes to run
 
 ### Run the test
 
