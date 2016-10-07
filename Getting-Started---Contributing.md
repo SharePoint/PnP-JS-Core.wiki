@@ -28,19 +28,17 @@ These steps will help you get your environment setup for contributing to the cor
 	4. Restart Code after installation
 	5. Open your console and type `npm install -g tslint` to globally install the npm package
 
-6. Install typescript by typing the following code in your console `npm install -g typescript`
+6. Install the gulp command line globally by typing the following code in your console `npm install -g gulp-cli`
 
-7. Install typings by typing the following code in your console `npm install -g typings`
+7. Install the typings command line globally by typing the following code in your console `npm install -g typings`
 
-8. Install the gulp command line globally by typing the following code in your console `npm install -g gulp-cli`
+8. Now we need to fork and clone the git repository. This can be done using your [console](https://help.github.com/articles/fork-a-repo/) (command: `git clone https://github.com/OfficeDev/PnP-JS-Core.git`) or using your preferred Git GUI tool.
 
-9. Now we need to fork and clone the git repository. This can be done using your [console](https://help.github.com/articles/fork-a-repo/) (command: `git clone https://github.com/OfficeDev/PnP-JS-Core.git`) or using your preferred Git GUI tool.
-
-10. Once you have the code locally, navigate to the root of the project in your console. Type the following command:
+9. Once you have the code locally, navigate to the root of the project in your console. Type the following command:
 	1. `npm install` - installs all of the npm package dependencies (may take awhile the first time). `typings install` - command is also automatically executed as post install command. This installs the required typings files as defined in typings.json 
 
-11. Copy settings.example.js in the root of your project to settings.js. Edit settings.js to reflect your personal environment (usename, password, siteUrl, etc.).
+10. Copy settings.example.js in the root of your project to settings.js. Edit settings.js to reflect your personal environment (usename, password, siteUrl, etc.).
 
-12. Type `gulp serve` and you should see the browser launch and a random string of length 5 will be displayed on the page. Also, you can copy the markup shown into a script editor web part in your test SharePoint site. Then use scratchpad.js locally to test/explore the API. You can uncomment any of the existing lines, or add your own. Save scratchpad.js and refresh your browser and you can see your changes (provided you use one of the supplied show methods). Be sure to keep gulp serve running locally so your changes can be read. Also note, you may have to allow "unsafe" scripts since you are serving from localhost to run the scratchpad.
+11. Type `gulp serve` and you should see the browser launch and a random string of length 5 will be displayed on the page. Also, you can copy the markup shown into a script editor web part in your test SharePoint site. Then use scratchpad.js locally to test/explore the API. You can uncomment any of the existing lines, or add your own. Save scratchpad.js and refresh your browser and you can see your changes (provided you use one of the supplied show methods). Be sure to keep gulp serve running locally so your changes can be read. Also note, you may have to allow "unsafe" scripts since you are serving from localhost to run the scratchpad.
 
 Because we are watching the files, any changes will be reflected in the served files after a new build is complete. You can point from a script tag in your SharePoint site to the http://localhost:3000 site to use the files. Any changes you make will be reflected thanks to the watched build.
