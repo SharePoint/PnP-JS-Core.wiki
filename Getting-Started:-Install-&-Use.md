@@ -20,13 +20,6 @@ import pnp from "sp-pnp-js";
 pnp.sp.web.get().then(...)
 ```
 
-You can also import parts of the library into your project to use them directly:
-
-```javascript
-import { objectIsNull } from "sp-pnp-js/lib/utils/args";
-let b = objectIsNull(null); //true
-```
-
 # Using requirejs
 
 Please see the [sample visual studio project](https://github.com/OfficeDev/PnP-JS-Core/wiki/files/TypeScriptHTMLApp1.zip) for an example using requirejs.
