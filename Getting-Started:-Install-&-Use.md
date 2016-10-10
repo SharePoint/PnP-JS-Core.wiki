@@ -1,23 +1,39 @@
 # Within a TypeScript project
 
-1. **NPM Install**
+#### NPM Install
 
 ```
 npm install sp-pnp-js --save
 ```
 
-2. ** Install  **
-
-2. **Import to TypeScript file**
+#### Import to TypeScript file
 
 ```javascript
 import pnp from "sp-pnp-js";
 ```
 
-3. **Begin using the API**
+#### Begin using the API
 
 ```javascript
-pnp.sp.web.get().then(...)
+pnp.sp.web.get().then(w => { // ... });
+```
+
+#### Selectively Import
+Starting with 1.0.5 you can selectively import parts of the library much easier. This works for Site, Web, and many of the supporting classes. This also provides much better support for Webpack and similar bundlers.
+```javascript
+import { Web } from "sp-pnp-js";
+let w = new Web("{Absolute Web Path}");
+w.get().then(w => { // ... });
+```
+
+You can also import the entire namespace to see what is available.
+```javascript
+import * as spns from "sp-pnp-js";
+let w = new spns.Web("{Absolute Web Path}");
+w.get().then(w => { // ... });
+
+let d = new spns.Dictionary<string>();
+// ...
 ```
 
 # Using requirejs
