@@ -1,4 +1,4 @@
-# Within a TypeScript project
+# Within a TypeScript 2.0 project
 
 #### NPM Install
 
