@@ -2,7 +2,7 @@
 
 # SharePoint Patterns and Practices Core Component Wiki ##
 
-Welcome! If you are new to the library you might want to check out the [[getting started]] page to setup your environment for development. Perhaps you would like to [[contribute]]? Or looking for more information on our [[vision]] or [[roadmap]]? Maybe you are just looking for [[links]] to help you find things? 
+Welcome! If you are new here please see our guides for both [using](https://github.com/OfficeDev/PnP-JS-Core/wiki/Getting-Started:-Install-&-Use) and [contributing](https://github.com/OfficeDev/PnP-JS-Core/wiki/Getting-Started:-Contribute) to the library. Or looking for more information on our [[vision]] or [[roadmap]]? Maybe you are just looking for [[links]] to help you find things? 
 
 ## What's PnP JavaScript Core Library?
 The new Patterns and Practices JavaScript Core Library was created to help developers by simplifying common operations within SharePoint. This is aligned with helping folks transitioning into client side development in support of the upcoming SharePoint Framework. Currently it contains a fluent API for working with the full SharePoint REST API as well as utility and helper functions. This takes the guess work out of creating REST requests, letting developers focus on the what and less on the how.
