@@ -1,4 +1,4 @@
-## 1.0.5 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2016/10/11/pnp-jscore-1-0-5/)
+## 1.0.5 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2016/10/11/pnp-js-core-1-0-5/)
 
 * move to TypeScript 2.0
 * exporting many classes at the root
