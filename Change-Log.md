@@ -1,3 +1,11 @@
+## 1.0.5 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2016/10/11/pnp-jscore-1-0-5/)
+
+* move to TypeScript 2.0
+* exporting many classes at the root
+* removed selectable properties from classes
+* enhancements
+* bug fixes
+
 ## 1.0.4 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2016/09/02/pnp-jscore-1-0-4/)
 
 * batch.execute now returns a promise
