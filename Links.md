@@ -6,6 +6,8 @@ This page is a collection of links to our various resources, added to help every
 
 [Gitter](https://gitter.im/OfficeDev/PnP-JS-Core)
 
+[bi-weekly call invite]( https://aka.ms/sppnp-js-sig-call)
+
 [npm package](https://www.npmjs.com/package/sp-pnp-js)
 
 [Samples Add-In](https://github.com/OfficeDev/PnP/tree/master/Samples/SharePoint.pnp-js-core)
