@@ -2,7 +2,7 @@ This page is a collection of links to our various resources, added to help every
 
 [PnP JS Core Library Repo (here)](https://github.com/OfficeDev/PnP-JS-Core)
 
-[Yammer Group](http://aka.ms/OfficeDevPnPSIGJavaScriptYammer)
+[Microsoft Tech Community](https://techcommunity.microsoft.com/t5/SharePoint/bd-p/SharePoint_General)
 
 [Gitter](https://gitter.im/OfficeDev/PnP-JS-Core)
 
