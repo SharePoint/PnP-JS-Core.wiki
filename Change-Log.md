@@ -1,3 +1,11 @@
+## 1.0.6 - [blog post](#)
+
+* better file read/write support with chunked upload
+* support for the search suggest API
+* better logging of failed http requests
+* scoping of batches
+* bug fixes
+
 ## 1.0.5 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2016/10/11/pnp-js-core-1-0-5/)
 
 * move to TypeScript 2.0
