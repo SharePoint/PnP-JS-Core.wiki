@@ -36,8 +36,6 @@ These steps will help you get your environment setup for contributing to the cor
 
 9. Copy settings.example.js in the root of your project to settings.js. Edit settings.js to reflect your personal environment (usename, password, siteUrl, etc.).
 
-10. Pull down the needed type definitions using the following command: `typings install`
-
-11. Type `gulp serve` and you should see the browser launch and a random string of length 5 will be displayed on the page. Also, you can copy the markup shown into a script editor web part in your test SharePoint site. Then use scratchpad.js locally to test/explore the API. You can un-comment any of the existing lines, or add your own. Save scratchpad.js and refresh your browser and you can see your changes (provided you use one of the supplied "show" methods). Be sure to keep gulp serve running locally so your changes can be read. Also note, you may have to allow unsafe scripts since you are serving from localhost to run the scratchpad.
+10. Type `gulp serve` and you should see the browser launch and a random string of length 5 will be displayed on the page. Also, you can copy the markup shown into a script editor web part in your test SharePoint site. Then use scratchpad.js locally to test/explore the API. You can un-comment any of the existing lines, or add your own. Save scratchpad.js and refresh your browser and you can see your changes (provided you use one of the supplied "show" methods). Be sure to keep gulp serve running locally so your changes can be read. Also note, you may have to allow unsafe scripts since you are serving from localhost to run the scratchpad.
 
 Because we are watching the files, any changes will be reflected in the served files after a new build is complete. You can point from a script tag in your SharePoint site to the http://localhost:3000 site to use the files. Any changes you make will be reflected thanks to the watched build.
