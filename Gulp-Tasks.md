@@ -32,6 +32,24 @@ Package the solution by building the /lib folder and then using webpack to bundl
 
 `gulp serve`
 
-Uses the webpack development serve to bundle, watch, and serve the package based on the settings in [webpack-serve.config.js](../blob/master/webpack-serve.config.js). Please see the debugging article
+Uses the webpack development serve to bundle, watch, and serve the package based on the settings in [webpack-serve.config.js](../blob/master/webpack-serve.config.js). Please see the debugging article for details on using this command to debug within the browser or SharePoint Framework project.
+
+### sync
+
+`gulp sync`
+
+Build and then copies the *.js files from the /dist folder to your SharePoint site as defined in the settings.js file. You can create this file by making a copy of settings.example.js and renaming it.
+
+### test
+
+```
+gulp test
+
+// or to run a single set of tests use the --single flag and the path to the module
+gulp test --single sharepoint/rest/lists
+```
+
+Runs the defined tests against the code. Web tests are enabled by updating the "enableWebTests" flag in the settings.js file.
+
 
 
