@@ -7,7 +7,6 @@
 
 #####Contribute
 - [Contribute](https://github.com/OfficeDev/PnP-JS-Core/wiki/Getting-Started:-Contribute)
-- [[Library Design Goals]]
 - [[Style Guide]]
 
 #####Resources
