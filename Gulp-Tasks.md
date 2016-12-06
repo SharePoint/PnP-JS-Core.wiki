@@ -32,7 +32,7 @@ Package the solution by building the /lib folder and then using webpack to bundl
 
 `gulp serve`
 
-Uses the webpack development serve to bundle, watch, and serve the package based on the settings in [webpack-serve.config.js](../blob/master/webpack-serve.config.js). Please see the debugging article for details on using this command to debug within the browser or SharePoint Framework project.
+Uses the webpack development serve to bundle, watch, and serve the package based on the settings in [webpack-serve.config.js](../blob/master/webpack-serve.config.js). Please see the [[debugging]] article for details on using this command to debug within the browser or SharePoint Framework project.
 
 ### sync
 
