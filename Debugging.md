@@ -55,39 +55,11 @@ export function MyDebug() {
 
 ### Update debug.ts to launch your module
 
-First comment out the import for the default example and then add the import and function call for yours, the complete updated debug.ts should look like this:
+First comment out the import for the default example and then add the import and function call for yours, the updated debug.ts should look like this:
 
 ```
-declare var require: any;
-import pnp from "../src/pnp";
-import { Logger, LogLevel, ConsoleListener } from "../src/utils/logging";
+// ...
 
-// setup the connection to SharePoint using the settings file, you can
-// override any of the values as you want here, just be sure not to commit
-// your account details :)
-// if you don't have a settings file defined this will error
-// you can comment it out and put the values here directly, or better yet
-// create a settings file using settings.example.js as a template
-let settings = require("../../settings.js");
-
-// configure your node options
-pnp.setup({
-    nodeClientOptions: {
-        clientId: settings.testing.clientId,
-        clientSecret: settings.testing.clientSecret,
-        siteUrl: settings.testing.siteUrl
-    }
-});
-
-// setup console logger
-Logger.subscribe(new ConsoleListener());
-Logger.activeLogLevel = LogLevel.Verbose;
-
-// importing the example debug scenario and running it
-// adding your debugging to other files and importing them will keep them out of git
-// PRs updating the debug.ts or example.ts will not be accepted unless they are fixing bugs
-// add your debugging imports here and prior to submitting a PR git checkout debug/debug.ts
-// will allow you to keep all your debugging files locally
 // comment out the example
 // import { Example } from "./example";
 // Example();
@@ -95,8 +67,7 @@ Logger.activeLogLevel = LogLevel.Verbose;
 import { MyDebug } from "./mydebug"
 MyDebug();
 
-// you can also set break points inside the src folder to examine how things are working
-// within the library during your debugging calls!
+// ...
 ```
 
 ### Debug!
