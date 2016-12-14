@@ -47,6 +47,9 @@ gulp test
 
 // or to run a single set of tests use the --single flag and the path to the module
 gulp test --single sharepoint/rest/lists
+
+// you can also determine if you want the full code coverage table, now hidden by default
+gulp test --coverage-details
 ```
 
 Runs the defined tests against the code. Web tests are enabled by updating the "enableWebTests" flag in the settings.js file.
