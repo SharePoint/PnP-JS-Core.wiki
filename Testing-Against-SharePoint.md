@@ -9,7 +9,7 @@ Before you can begin running tests you need to register a low-trust add-in with 
 1. Navigation to {site url}/_layouts/appregnew.aspx
 2. Click "Generate" for both the Client Id and Secret values
 3. Give you add-in a title, this can be anything but will let you locate it in the list of add-in permissions
-4. Provider a fake value for app domain and redirect uri, you can use the values shown in the examples
+4. Provide a fake value for app domain and redirect uri, you can use the values shown in the examples
 5. Click "Create"
 6. Copy the returned block of text containing the client id and secret as well as app name for your records and later in this article.
 
