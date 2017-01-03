@@ -101,7 +101,7 @@ You should see an alert with a random string.
 
 ### Next Steps
 
-You can make changes to the library and immediately see them reflected in the browser. Also, you can make much more complex scenarios other than just showing an alert :)
+You can make changes to the library and immediately see them reflected in the browser. Also, you can do more than just show an alert :)
 
 ## Debugging in SPFx
 
