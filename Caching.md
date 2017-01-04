@@ -52,3 +52,20 @@ pnp.sp.web.lists.getByTitle("Tasks").items.top(5).orderBy("Modified").usingCachi
 });
 ```
 
+## Using [[Batching]] with Caching
+
+You can use batching and caching together, but remember caching is only applied to get requests. When you use them together the method can be transposed, the below example is valid.
+
+```TypeScript
+let batch = pnp.sp.createBatch();
+
+pnp.sp.web.lists.inBatch(batch).usingCaching().get().then(r => {
+    console.log(r)
+});
+
+pnp.sp.web.lists.getByTitle("Tasks").items.usingCaching().inBatch(batch).get().then(r => {
+    console.log(r)
+});
+
+batch.execute().then(() => console.log("All done!"));
+```
