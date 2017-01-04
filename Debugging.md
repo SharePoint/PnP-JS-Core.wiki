@@ -90,7 +90,7 @@ With the 2.0 release we have improved the watch/serve features of the library to
 
 Within a SharePoint page add a script editor web part and then paste in the following code:
 
-```
+```HTML
 <script src="https://localhost:8080/assets/pnp.js"></script>
 <script>
     alert($pnp.util.getRandomString(10));
