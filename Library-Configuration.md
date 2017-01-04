@@ -43,6 +43,8 @@ There are two scenarios requiring you to set a different fetch client, working i
 
 #### Setup NodeFetchClient
 
+When operating directly from Node you will need to setup the node fetch client.
+
 ```TypeScript
 import { setup, Web, NodeFetchClient } from "sp-pnp-js";
 
@@ -60,6 +62,8 @@ w.select("Title").get().then(w => {
 ```
 
 #### Setup SPRequestExecutorClient
+
+When operating in the context of an add-in web you will need to setup the SPRequestExecutorClient.
 
 ```TypeScript
 import { setup, sp, SPRequestExecutorClient } from "sp-pnp-js";
