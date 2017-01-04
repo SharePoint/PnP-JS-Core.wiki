@@ -29,7 +29,7 @@ So you will need to handle any of those options along with the provided url when
 
 ## Using Your Custom HttpClientImpl
 
-Once you have written your implementation using on all your requests is done by setting it in the global library configuration:
+Once you have written your implementation using it on all your requests is done by setting it in the global library configuration:
 
 ```TypeScript
 import { setup, Web, NodeFetchClient } from "sp-pnp-js";
