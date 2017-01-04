@@ -19,7 +19,7 @@ All of the samples posted below are TypeScript examples. If you are using the li
 
 The simplest thing you can do is read data. Below are several examples of reading data. As you can see the get method returns a Promise. For GET operations you must call the get() method to finalize the property chain and execute the request. It is also good practice to include a catch() in your promise handling chain to ensure you track and handle any errors.
 
-```
+```TypeScript
 import pnp from "sp-pnp-js";
 
 // GET /_api/web
@@ -52,6 +52,31 @@ pnp.sp.web.lists.getByTitle("Tasks").items.getById(1).get().then(r => {
     console.log(r);
 });
 ```
+
+## OData Operators
+
+The library also supports the OData operations select and expand for instances (such as a list or an item) as well we the select, filter, expand, orderBy, skip, and top operations for collections (collection of lists, or items). Some examples are provided below:
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+pnp.sp.web.select("Title", "AllProperties").expand("AllProperties").get().then(r => {
+    
+    console.log(r);
+});
+
+pnp.sp.web.lists.getByTitle("Tasks").items.filter("Title eq 'Value'").top(2).orderBy("Modified").get().then(r => {
+    
+    console.log(r);
+});
+
+// Getting the second "page" of results from the top query
+pnp.sp.web.lists.getByTitle("Tasks").items.filter("Title eq 'Value'").skip(2).top(2).orderBy("Modified").get().then(r => {
+    
+    console.log(r);
+});
+```
+
 
 
 
