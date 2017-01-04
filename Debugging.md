@@ -16,7 +16,7 @@ If you hit F5 now you should be able to see the full response from getting the w
 
 Using [example.ts](../blob/master/src/debug/example.ts) as a reference create a debugging file in the debug folder, let's call it mydebug.ts and add this content:
 
-```
+```TypeScript
 // note use of relative paths to the modules
 import pnp from "../src/pnp";
 import { Logger, LogLevel, ConsoleListener } from "../src/utils/logging";
@@ -57,7 +57,7 @@ export function MyDebug() {
 
 First comment out the import for the default example and then add the import and function call for yours, the updated debug.ts should look like this:
 
-```
+```TypeScript
 // ...
 
 // comment out the example
