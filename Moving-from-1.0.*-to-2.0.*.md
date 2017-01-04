@@ -10,7 +10,7 @@ Previously there were individual settings used with the pnp.setup method to conf
 
 #### Setup NodeFetchClient
 
-```
+```TypeScript
 import { setup, Web, NodeFetchClient } from "sp-pnp-js";
 
 setup({
@@ -28,7 +28,7 @@ w.select("Title").get().then(w => {
 
 #### Setup SPRequestExecutorClient
 
-```
+```TypeScript
 import { setup, sp, SPRequestExecutorClient } from "sp-pnp-js";
 
 setup({
