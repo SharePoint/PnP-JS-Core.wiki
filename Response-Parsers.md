@@ -4,7 +4,7 @@ Under the hood the library makes use of parser classes to handle converting the 
 
 The default parser, ODataDefaultParser, is used for all requests by default (except a few special cases). It will check the response for an error and then parse the response body as JSON. You can use it directly by importing it, but there is no need as it is the default. But if you wanted to it would look like the below and match the result you get by passing nothing.
 
-```
+```TypeScript
 import { ODataDefaultParser } from "sp-pnp-js";
 
 pnp.sp.web.lists.getByTitle("test").items.get(new ODataDefaultParser()).then(result => {
@@ -14,7 +14,7 @@ pnp.sp.web.lists.getByTitle("test").items.get(new ODataDefaultParser()).then(res
 
 You can use the ODataRaw parser to return the raw results of requests, which can help with debugging. The ODataValue parser allows you to simple cast the returned value which can be useful if you are getting a simple value back or have created your own
 
-```
+```TypeScript
 import { ODataRaw, ODataValue } from "sp-pnp-js";
 
 pnp.sp.web.lists.getByTitle("test").items.get(ODataRaw).then(result => {
@@ -30,7 +30,7 @@ There are also parsers to handle files but you shouldn't need to use them direct
 
 The final set of parsers are made to work with the getAs method. These allow you to merge the result data into one of the objects, such as list or an array of items. This allows you to merge the data results with your custom typed classes so you can make entities that match your list/item types or handle custom logic easily extending the library.
 
-```
+```TypeScript
 import { List, Item, ODataEntity, ODataEntityArray } from "sp-pnp-js";
 
 class MyList extends List {
@@ -64,7 +64,7 @@ After learning to use what is already included in the library the next step is w
 
 The first step is implementing the ODataParser interface, which has a single method parse. The definition is below:
 
-```
+```TypeScript
 export interface ODataParser<U> {
     parse(r: Response): Promise<U>;
 }
@@ -72,7 +72,7 @@ export interface ODataParser<U> {
 
 When implementing the interface directly you are passed the Response object and must handle errors and parse the information to return in the parser. Below is an example to show a basic implementation - in this case returning the SharePoint health score from the header or throwing an Error.
 
-```
+```TypeScript
 import { ODataParser } from "sp-pnp-js";
 
 class MyParser implements ODataParser<number> {
@@ -100,7 +100,7 @@ You can use this technique to return values from the headers, combine them with 
 
 Another option instead of implementing the interface from scratch is to extend the [ODataParserBase](../../tree/master/src/sharepoint/odata.ts#L25) class (or any of the others if that fits your needs). The below does the same thing as above, but makes use of the existing handleError method. You can also use the existing parseODataJSON method to parse the returned JSON.
 
-```
+```TypeScript
 import { ODataParserBase } from "sp-pnp-js";
 
 class MyParser extends ODataParserBase<number> {
