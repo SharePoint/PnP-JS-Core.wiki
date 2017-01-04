@@ -1,4 +1,4 @@
-Often times data doesn't change that quickly, especially in the case of rolling up corporate news or upcoming events. These types of things can be cached for minutes if not hours. To help make caching easy you just need to insert the usingCaching method in your chain. This only applies to get requests.
+Often times data doesn't change that quickly, especially in the case of rolling up corporate news or upcoming events. These types of things can be cached for minutes if not hours. To help make caching easy you just need to insert the usingCaching method in your chain. This only applies to get requests. The usingCaching method can be used with the inBatch method as well to cache the results of batched requests.
 
 ## Basic example
 
@@ -16,5 +16,39 @@ pnp.sp.web.lists.getByTitle("Tasks").items.top(5).orderBy("Modified").usingCachi
 
 ## Globally Configure Cache Settings
 
+If you would like to not use the default values, but don't want to clutter your code by setting the caching values on each request you can configure custom options globally. These will be applied to all calls to usingCaching() throughout your application.
 
+```TypeScript
+pnp.setup({
+    defaultCachingStore: "session", // or "local"
+    defaultCachingTimeoutSeconds: 30,
+    globalCacheDisable: false // or true to disable caching in case of debugging/testing
+});
+
+pnp.sp.web.lists.getByTitle("Tasks").items.top(5).orderBy("Modified").usingCaching().get().then(r => {
+    console.log(r)
+});
+```
+
+## Per Call Configuration
+
+If you prefer more verbose code or have a need to manage the cache settings on a per request basis you can include individual caching settings for each request. These settings are passed to the usingCaching method call and are defined in the following interface. If you want to use the per-request options you must include the key.
+
+```TypeScript
+export interface ICachingOptions {
+    expiration?: Date;
+    storeName?: "session" | "local";
+    key: string;
+}
+```
+
+```TypeScript
+pnp.sp.web.lists.getByTitle("Tasks").items.top(5).orderBy("Modified").usingCaching({
+    expiration: pnp.util.dateAdd(new Date(), "minute", 20),
+    key: "My Key",
+    storeName: "local"
+}).get().then(r => {
+    console.log(r)
+});
+```
 
