@@ -8,26 +8,26 @@ npm install sp-pnp-js --save
 
 #### Import to TypeScript file
 
-```javascript
+```TypeScript
 import pnp from "sp-pnp-js";
 ```
 
 #### Begin using the API
 
-```javascript
+```TypeScript
 pnp.sp.web.get().then(w => { // ... });
 ```
 
 #### Selectively Import
 Starting with 1.0.5 you can selectively import parts of the library much easier. This works for Site, Web, and many of the supporting classes. This also provides much better support for Webpack and similar bundlers.
-```javascript
+```TypeScript
 import { Web } from "sp-pnp-js";
 let w = new Web("{Absolute Web Path}");
 w.get().then(w => { // ... });
 ```
 
 You can also import the entire namespace to see what is available.
-```javascript
+```TypeScript
 import * as spns from "sp-pnp-js";
 let w = new spns.Web("{Absolute Web Path}");
 w.get().then(w => { // ... });
@@ -57,7 +57,7 @@ Please see the [sample visual studio project](https://github.com/OfficeDev/PnP-J
 
 4. Add a new file called pnptest.js to the same library with the following content:
 
-```javascript
+```TypeScript
 $pnp.sp.web.select("Title").get()
 .then(function(data){
    document.getElementById("main").innerText=data.Title;
