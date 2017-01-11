@@ -50,6 +50,25 @@ batch.execute().then(() => console.log("All done!"));
 
 Remember your batch is executed on the server in the order you provide so make sure your batches make logical sense. And think through performance as well, don't make your batches too large or try and do too many things. You may have to test out what exactly those limits are but keep them in mind as you are developing.
 
+## Contextual Batching
+
+It is also possible to create a batch directly from a Web or Site object using that instance's url as the base. In these cases all queries must be made within that same web, you can't mix batches. But this is helpful when creating Web instances directly as illustrated below:
+
+```TypeScript
+import { Web } from "sp-pnp-js";
+
+let web = new Web("{ your web url }");
+
+let batch = web.createBatch();
+
+web.lists.inBatch(batch).get().then(l => ...);
+
+web.inBatch(batch).get().then(w => ...);
+
+batch.execute().then(_ => ...);
+```
+
+
 ## Using Batching with [[Caching]]
 
 You can use batching and caching together, but remember caching is only applied to get requests. When you use them together the method can be transposed, the below example is valid.
