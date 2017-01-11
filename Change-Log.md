@@ -1,4 +1,4 @@
-## 1.0.6 - [blog post](#)
+## 1.0.6 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2016/11/08/pnp-jscore-1-0-6/)
 
 * better file read/write support with chunked upload
 * support for the search suggest API
