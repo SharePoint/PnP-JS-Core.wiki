@@ -44,4 +44,6 @@ w.select("Title").get().then(w => {
 });
 ```
 
+### What happened to provisioning??
 
+We have separated the provisioning code into [its own repo](https://github.com/sharepoint/PnP-JS-provisioning). This will better allow the focus of this library to remain on core functionality while allowing the provisioning library to grow and evolve inline with community contributions.
