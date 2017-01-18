@@ -1,4 +1,4 @@
-As we move to 2.0.0 it represents a breaking change from the 1.0.0 versions - though we've done our best to minimize the work on your end. That being said, read below as you may have some work to do in your solutions. This is meant to be a living document so if we missed a step please let us know - or update the article :).
+As we move to 2.0.0 it represents a breaking change from the 1.0.* versions - though we've done our best to minimize the work on your end. That being said, read below as you may have some work to do in your solutions. This is meant to be a living document so if we missed a step please let us know - or update the article :).
 
 ### Update [Node](https://nodejs.org) to 6.9.* (latest LTS version)
 
