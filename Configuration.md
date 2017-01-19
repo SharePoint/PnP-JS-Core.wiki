@@ -2,7 +2,7 @@ The library is designed to work in most scenarios without additional configurati
 
 ## SharePoint 2013 On-Premises
 
-If you have an unpatched version of SharePoint 2013 as discussed in [this blog post](http://spdoctor.com/Home/Article/using-json-light-in-sharepoint-server-2013) you will need to setup the library to use verbose OData mode. This is done using the global headers entry. This will apply that header value to all requests sent to the server and avoid the need to configure it on each request.
+If you have an unpatched version of SharePoint 2013 as discussed in [this blog post](http://spdoctor.com/Home/Article/using-json-light-in-sharepoint-server-2013) you will need to set up the library to use verbose OData mode. This is done using the global headers entry. This will apply that header value to all requests sent to the server and avoid the need to configure it on each request.
 
 ```TypeScript
 pnp.setup({
