@@ -4,7 +4,7 @@ One of the more challenging tasks on the client side is working with SharePoint 
 
 Reading files from the client using REST is covered in the below examples. The important thing to remember is choosing which format you want the file in so you can appropriately process it. You can retrieve a file as Blob, Buffer, JSON, or Text. If you have a special requirement you could also write your [own parser](Response-Parsers).
 
-```
+```typescript
 import pnp from "sp-pnp-js";
 
 pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.avi").getBlob(blob: Blob => {});
@@ -23,7 +23,7 @@ pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/documents").files.getByName(
 
 Likewise you can add files using one of two methods, add or addChunked. The second is appropriate for larger files, generally larger than 10 MB but this may differ based on your bandwidth/latency so you can adjust the code to use the chunked method. The below example shows getting the file object from an input and uploading it to SharePoint, choosing the upload method based on file size.
 
-```
+```typescript
 declare var require: (s: string) => any;
 
 import { ConsoleListener, Web, Logger, LogLevel, ODataRaw } from "sp-pnp-js";
@@ -72,7 +72,7 @@ $(() => {
 
 You can of course use similar methods to update existing files as shown below:
 
-```
+```typescript
 web.getFileByServerRelativeUrl("/sites/dev/documents/test.txt").setContent("New string content for the file.");
 
 web.getFileByServerRelativeUrl("/sites/dev/documents/test.mp4").setContentChunked(file);
@@ -90,7 +90,7 @@ A method that is called each time a chunk is uploaded and provides enough inform
 
 The data interface is:
 
-```
+```typescript
 export interface ChunkedFileUploadProgressData {
     stage: "starting" | "continue" | "finishing";
     blockNumber: number;
