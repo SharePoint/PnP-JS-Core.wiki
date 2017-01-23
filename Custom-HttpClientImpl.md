@@ -25,7 +25,7 @@ export interface FetchOptions {
 }
 ```
 
-So you will need to handle any of those options along with the provided url when sending your request. The library will expect your implementation to return a Promise that resolves to a Request as defined by the [fetch specification](https://fetch.spec.whatwg.org/) - which you've already read 👍.
+So you will need to handle any of those options along with the provided url when sending your request. The library will expect your implementation to return a Promise that resolves to a Response defined by the [fetch specification](https://fetch.spec.whatwg.org/) - which you've already read 👍.
 
 ## Using Your Custom HttpClientImpl
 
