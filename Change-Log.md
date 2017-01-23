@@ -1,3 +1,11 @@
+## 2.0.0 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/01/23/pnp-jscore-2-0-0/)
+
+* many enhancements and bug fixes
+* reorganization of the library
+* move to es6 in dist/lib folder
+* updates to build pipeline
+* updates to core request pipeline
+
 ## 1.0.6 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2016/11/08/pnp-jscore-1-0-6/)
 
 * better file read/write support with chunked upload
