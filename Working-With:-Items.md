@@ -1,5 +1,3 @@
-# Working With: List Items
-
 ## GET
 
 Getting items from a list is one of the basic actions that most applications require. This is made easy through the library and the following examples demonstrate these actions.
