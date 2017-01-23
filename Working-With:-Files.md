@@ -1,4 +1,4 @@
-One of the more challenging tasks on the client side is working with SharePoint files on the client, especially if they are large files. We have added some methods to the library to help and their use is outlined below.
+One of the more challenging tasks on the client side is working with SharePoint files, especially if they are large files. We have added some methods to the library to help and their use is outlined below.
 
 ## Reading Files
 
