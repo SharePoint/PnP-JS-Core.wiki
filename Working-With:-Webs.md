@@ -1,5 +1,3 @@
-# Working With: Webs
-
 Webs are one of the fundamental entry points when working with SharePoint. Webs serve as a container for lists, features, sub-webs, and all of the entity types.
 
 ## Get A Web's properties
