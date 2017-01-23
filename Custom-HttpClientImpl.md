@@ -55,6 +55,6 @@ You can of course inherit from one of the provided implementations listed at the
 
 # A FINAL NOTE
 
-Whatever you do, **do not** write a client that uses a client id and secret and exposes them on the client side. This is frankly terrible from a security perspective and should not be done. Ever.
+Whatever you do, **do not** write a client that uses a client id and secret and exposes them on the client side. Client Id and Secret should only ever be used on a server, never exposed to clients as anyone with those values has the full permissions granted to that id and secret.
 
 
