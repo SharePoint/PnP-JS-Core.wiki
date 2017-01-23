@@ -77,7 +77,7 @@ list.getListItemEntityTypeFullName().then(entityTypeFullName => {
 The update method is very similar to the add method in that it takes a plain object representing the fields to update. The property names are the internal names of the fields. If you aren't sure you can always do a get request for an item in the list and see the field names that come back - you would use these same names to update the item.
 
 ```TypeScript
-import pnp from "../src/pnp";
+import pnp from "sp-pnp-js";
 
 let list = pnp.sp.web.lists.getByTitle("MyList");
 
@@ -94,7 +94,7 @@ list.items.getById(1).update({
 Delete is as simple as calling the .delete method. It optionally takes an eTag if you need to manage concurrency.
 
 ```TypeScript
-import pnp from "../src/pnp";
+import pnp from "sp-pnp-js";
 
 let list = pnp.sp.web.lists.getByTitle("MyList");
 
