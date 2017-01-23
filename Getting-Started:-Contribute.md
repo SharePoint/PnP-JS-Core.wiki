@@ -7,7 +7,6 @@
 * Ensure tslint checks pass by typing `gulp lint`
 * Keep your PRs as simple as possible and describe the changes to help the reviewer understand your work
 * If you have an idea for a larger change to the library please let us know and let's discuss before you invest many hours using either Gitter or create an issue - these are very welcome but want to ensure it is something we can merge before you spend the time :)
-* We have integrated [bithound](http://bithound.io) into the PR process - you can safely ignore any failed checks for now, these will NOT prevent your PR from being accepted.
 
 ### Setup your Environment
 
