@@ -1,5 +1,32 @@
 This page serves as the index to the developer guides currently available. We are working to create new articles and enhance existing ones constantly - and help is encouraged from the community.
 
-### How To's
+### Coming from 1.0.* to 2.0.0
 
-* 
+####[Start Here](../Moving-from-1.0.*-to-2.0.0)
+
+### Getting Started
+
+* [Basic Operations](../Basic--Operations)
+* [Working with List Items](../Working-With:-Items)
+* [Library Configuration](../Configuration)
+
+### Working with the Library
+
+* [Batching](../Batching)
+* [Caching](../Caching)
+* [Debugging](../Debugging)
+* [Deployment](../Deployment)
+
+### Working With Guides
+
+* [List Items](../Working-With:-Items)
+* [Files](../Working-With:-Files)
+
+
+### Advanced Topics
+
+* [Custom HttpClientImpl](../Custom-HttpClientImpl)
+* [Gulp Tasks](../Gulp-Tasks)
+* [Response Parsers](../Response-Parsers)
+
+
