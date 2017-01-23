@@ -7,7 +7,7 @@ This page serves as the index to the developer guides currently available. We ar
 ### Getting Started
 
 * [Basic Operations](Basic--Operations)
-* [Working with List Items](Working-With:-Items)
+* [Working with List Items](../Wiki/Working-With:-Files)
 * [Library Configuration](Configuration)
 
 ### Working with the Library
