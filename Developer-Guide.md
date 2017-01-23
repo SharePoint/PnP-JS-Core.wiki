@@ -7,7 +7,7 @@ This page serves as the index to the developer guides currently available. We ar
 ### Getting Started
 
 * [Basic Operations](Basic--Operations)
-* [Working with List Items](Working-With:-Items)
+* [Working with List Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Items)
 * [Library Configuration](Configuration)
 
 ### Working with the Library
