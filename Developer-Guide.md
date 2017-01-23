@@ -2,31 +2,31 @@ This page serves as the index to the developer guides currently available. We ar
 
 ### Coming from 1.0.* to 2.0.0
 
-####[Start Here](../Moving-from-1.0.*-to-2.0.0)
+####[Start Here](Moving-from-1.0.*-to-2.0.0)
 
 ### Getting Started
 
-* [Basic Operations](../Basic--Operations)
-* [Working with List Items](../Working-With:-Items)
-* [Library Configuration](../Configuration)
+* [Basic Operations](Basic--Operations)
+* [Working with List Items](Working-With:-Items)
+* [Library Configuration](Configuration)
 
 ### Working with the Library
 
-* [Batching](../Batching)
-* [Caching](../Caching)
-* [Debugging](../Debugging)
-* [Deployment](../Deployment)
+* [Batching](Batching)
+* [Caching](Caching)
+* [Debugging](Debugging)
+* [Deployment](Deployment)
 
 ### Working With Guides
 
-* [List Items](../Working-With:-Items)
-* [Files](../Working-With:-Files)
+* [List Items](Working-With:-Items)
+* [Files](Working-With:-Files)
 
 
 ### Advanced Topics
 
-* [Custom HttpClientImpl](../Custom-HttpClientImpl)
-* [Gulp Tasks](../Gulp-Tasks)
-* [Response Parsers](../Response-Parsers)
+* [Custom HttpClientImpl](Custom-HttpClientImpl)
+* [Gulp Tasks](Gulp-Tasks)
+* [Response Parsers](Response-Parsers)
 
 
