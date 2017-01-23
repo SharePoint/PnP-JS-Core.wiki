@@ -71,7 +71,7 @@ batch.execute().then(_ => ...);
 
 ## Using Batching with [[Caching]]
 
-You can use batching and caching together, but remember caching is only applied to get requests. When you use them together the method can be transposed, the below example is valid.
+You can use batching and caching together, but remember caching is only applied to get requests. When you use them together the methods can be transposed, the below example is valid.
 
 ```TypeScript
 let batch = pnp.sp.createBatch();
