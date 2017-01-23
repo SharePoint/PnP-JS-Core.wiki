@@ -19,6 +19,7 @@ This page serves as the index to the developer guides currently available. We ar
 
 ### Working With Guides
 
+* [Webs](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Webs)
 * [List Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Items)
 * [Files](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Files)
 
