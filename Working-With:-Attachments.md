@@ -75,6 +75,24 @@ You can also update the content of an attachment. This API is limited compared t
 ```TypeScript
 import pnp from "sp-pnp-js";
 
+let item = pnp.sp.web.lists.getByTitle("MyList").items.getById(1);
 
+item.attachmentFiles.getByName("file2.txt").setContent("My new content!!!").then(v => {
+
+    console.log(v);
+});
+```
+
+## Delete Attachment
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+let item = pnp.sp.web.lists.getByTitle("MyList").items.getById(1);
+
+item.attachmentFiles.getByName("file2.txt").delete().then(v => {
+
+    console.log(v);
+});
 ```
 
