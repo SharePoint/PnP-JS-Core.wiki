@@ -48,25 +48,27 @@ You can read the content of an attachment as a string, Blob, ArrayBuffer, or jso
 ```TypeScript
 import pnp from "sp-pnp-js";
 
-pnp.sp.web.lists.getByTitle("MyList").items.getById(1).attachmentFiles.getByName("file.txt").getText().then(v => {
+let item = pnp.sp.web.lists.getByTitle("MyList").items.getById(1);
+
+item.attachmentFiles.getByName("file.txt").getText().then(v => {
 
     console.log(v);
 });
 
 // use this in the browser, does not work in nodejs
-pnp.sp.web.lists.getByTitle("MyList").items.getById(1).attachmentFiles.getByName("file.mp4").getBlob().then(v => {
+item.attachmentFiles.getByName("file.mp4").getBlob().then(v => {
 
     console.log(v);
 });
 
 // use this in nodejs
-pnp.sp.web.lists.getByTitle("MyList").items.getById(1).attachmentFiles.getByName("file.mp4").getBuffer().then(v => {
+item.attachmentFiles.getByName("file.mp4").getBuffer().then(v => {
 
     console.log(v);
 });
 
 // file must be valid json
-pnp.sp.web.lists.getByTitle("MyList").items.getById(1).attachmentFiles.getByName("file.json").getJSON().then(v => {
+item.attachmentFiles.getByName("file.json").getJSON().then(v => {
 
     console.log(v);
 });
