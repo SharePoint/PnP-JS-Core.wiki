@@ -52,5 +52,35 @@ web.get().then(w => {
 });
 ```
 
+## Update Web Properties
 
+You can update web properties using the update method. The properties available for update are listed in [this table](https://msdn.microsoft.com/en-us/library/office/dn499819.aspx#bk_WebProperties). Updating is a simple as passing a plain object with the properties you want to update.
+
+```TypeScript
+import { Web } from "sp-pnp-js";
+
+let web = new Web("https://my-tenant.sharepoint.com/sites/mysite");
+
+web.update({
+    Title: "New Title",
+    CustomMasterUrl: "{path to masterpage}",
+    Description: "My new description",
+}).then(w => {
+
+    console.log(w);
+});
+```
+
+## Delete a Web
+
+```TypeScript
+import { Web } from "sp-pnp-js";
+
+let web = new Web("https://my-tenant.sharepoint.com/sites/mysite");
+
+web.delete().then(w => {
+
+    console.log(w);
+});
+```
 
