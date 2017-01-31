@@ -68,4 +68,10 @@ web.fields.createFieldAsXml(xml).then(f => {
 
     console.log(f);
 });
+
+// the same operations work on a list's fields collection
+web.lists.getByTitle("MyList").fields.addText("MyField5", 100).then(f => {
+
+    console.log(f);
+});
 ```
