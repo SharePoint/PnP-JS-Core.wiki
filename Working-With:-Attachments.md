@@ -5,20 +5,22 @@ The ability to attach file to list items allows users to track documents outside
 ```TypeScript
 import pnp from "sp-pnp-js";
 
+let item = pnp.sp.web.lists.getByTitle("MyList").items.getById(1);
+
 // get all the attachments
-pnp.sp.web.lists.getByTitle("MyList").items.getById(1).attachmentFiles.get().then(v => {
+item.attachmentFiles.get().then(v => {
 
     console.log(v);
 });
 
 // get a single file by file name
-pnp.sp.web.lists.getByTitle("MyList").items.getById(1).attachmentFiles.getByName("file.txt").get().then(v => {
+item.attachmentFiles.getByName("file.txt").get().then(v => {
 
     console.log(v);
 });
 
 // select specific properties using odata operators
-pnp.sp.web.lists.getByTitle("MyList").items.getById(1).attachmentFiles.select("ServerRelativeUrl").get().then(v => {
+item.attachmentFiles.select("ServerRelativeUrl").get().then(v => {
 
     console.log(v);
 });
