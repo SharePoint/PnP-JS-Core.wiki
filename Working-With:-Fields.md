@@ -30,6 +30,22 @@ web.lists.getByTitle("MyList").fields.get().then(f => {
 
     console.log(f);
 });
+
+// you can also get individual fields using getById, getByTitle, or getByInternalNameOrTitle
+web.fields.getById("dee9c205-2537-44d6-94e2-7c957e6ebe6e").get().then(f => {
+
+    console.log(f);
+});
+
+web.fields.getByTitle("MyField4").get().then(f => {
+
+    console.log(f);
+});
+
+web.fields.getByInternalNameOrTitle("MyField4").get().then(f => {
+
+    console.log(f);
+});
 ```
 
 ## Add Fields
@@ -71,6 +87,36 @@ web.fields.createFieldAsXml(xml).then(f => {
 
 // the same operations work on a list's fields collection
 web.lists.getByTitle("MyList").fields.addText("MyField5", 100).then(f => {
+
+    console.log(f);
+});
+```
+
+## Update a Field
+
+You can also update the properties of a field in both webs and lists, but not all properties are able to be updated after creation. You can review [this list](https://msdn.microsoft.com/en-us/library/office/dn600182.aspx#bk_FieldProperties) for details.
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+let web = pnp.sp.web;
+
+web.fields.getByTitle("MyField4").update({ 
+    Description: "A new description",
+ }).then(f => {
+
+    console.log(f);
+});
+```
+
+## Delete a Field
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+let web = pnp.sp.web;
+
+web.fields.getByTitle("MyField4").delete().then(f => {
 
     console.log(f);
 });
