@@ -22,7 +22,7 @@ This page serves as the index to the developer guides currently available. We ar
 * [Webs](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Webs)
 * [List Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Items)
 * [Files](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Files)
-
+* [Attachments](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Attachments)
 
 ### Advanced Topics
 
