@@ -31,7 +31,9 @@ You can add an attachment to a list item using the add method. This method takes
 ```TypeScript
 import pnp from "sp-pnp-js";
 
-pnp.sp.web.lists.getByTitle("MyList").items.getById(1).attachmentFiles.add("file2.txt", "Here is my content").then(v => {
+let item = pnp.sp.web.lists.getByTitle("MyList").items.getById(1);
+
+item.attachmentFiles.add("file2.txt", "Here is my content").then(v => {
 
     console.log(v);
 });
