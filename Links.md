@@ -1,6 +1,6 @@
 This page is a collection of links to our various resources, added to help everyone find things easily. Please update (or let us know) if a link is out of date or missing.
 
-[PnP JS Core Library Repo (here)](https://github.com/OfficeDev/PnP-JS-Core)
+[PnP JS Core Library Repo (here)](https://github.com/SharePoint/PnP-JS-Core)
 
 [Microsoft Tech Community](https://techcommunity.microsoft.com/t5/SharePoint/bd-p/SharePoint_General)
 
