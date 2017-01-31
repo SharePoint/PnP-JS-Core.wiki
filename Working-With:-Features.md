@@ -60,7 +60,7 @@ web.features.remove("87294c72-f260-42f3-a41b-981a2ffce37a").then(f => {
     console.log(f);
 });
 
-// you can also deactivate a feature (though this is a little circular and going through the collection is faster)
+// you can also deactivate a feature but going through the collection's remove method is faster
 web.features.getById("87294c72-f260-42f3-a41b-981a2ffce37a").deactivate().then(f => {
 
     console.log(f);
