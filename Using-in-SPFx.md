@@ -1,4 +1,4 @@
-The JS Core library was built to work seamlessly with the [SharePoint Framework](https://dev.office.com/sharepoint/docs/spfx/sharepoint-framework-overview) but there are a few things to keep in mind.
+The JS Core library was built to work seamlessly with the [SharePoint Framework](https://dev.office.com/sharepoint/docs/spfx/sharepoint-framework-overview) but there are a few things to keep in mind. The functionality described in this article is available in version 2.0.1 of the library or later.
 
 ## Establish Context
 
