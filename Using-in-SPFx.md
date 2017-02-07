@@ -16,7 +16,7 @@ public onInit(): Promise<void> {
   return super.onInit().then(_ => {
 
     pnp.setup({
-      spFXContext: this.context
+      spfxContext: this.context
     });
     
   });
