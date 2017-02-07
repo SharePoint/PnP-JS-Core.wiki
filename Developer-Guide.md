@@ -1,6 +1,6 @@
 This page serves as the index to the developer guides currently available. We are working to create new articles and enhance existing ones constantly - and help is encouraged from the community.
 
-### Coming from 1.0.* to 2.0.0
+### Coming from 1.0.* to 2.0.*
 
 ####[Start Here](Moving-from-1.0.*-to-2.0.0)
 
