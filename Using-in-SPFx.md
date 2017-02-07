@@ -1,0 +1,28 @@
+The JS Core library was built to work seamlessly with the [SharePoint Framework](https://dev.office.com/sharepoint/docs/spfx/sharepoint-framework-overview) but there are a few things to keep in mind.
+
+## Establish Context
+
+In classic pages we make use of the _spContextPageInfo global variable to ensure we are making requests to the correct web. This variable or an equivalent global value does not exist in SPFx or modern sites & pages - so we have to supply the context to the library. This can be done in several ways - each of which accomplishes the same outcome.
+
+You can supply the context directly to sp-pnp-js and we'll take care of the remainder of the configuration. Just add the below snippet to your SPFx webpart, or update your onInit method if you have already overridden it.
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+// ...
+
+public onInit(): Promise<void> {
+
+  return super.onInit().then(_ => {
+
+    pnp.setup({
+      spFXContext: this.context
+    });
+    
+  });
+}
+```
+
+## Production Deployment
+
+SharePoint Framework makes use of the uglifyjs library when solution are packaged using the --ship flag. Unfortunately uglifyjs [does not support es6 syntax](https://github.com/mishoo/UglifyJS2/issues/448) so you will need to mark the sp-pnp-js library as an external [as described on the deployment page](https://github.com/SharePoint/PnP-JS-Core/wiki/Deployment#cdn-and-spfx).
