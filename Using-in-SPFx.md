@@ -23,6 +23,24 @@ public onInit(): Promise<void> {
 }
 ```
 
+The other way you can ensure you are calling to the correct web is to instantiate the web object directly and pass in the url as shown below. This method is slightly more flexible as you are not setting the base url for all calls, but you must do it each time.
+
+```TypeScript
+import { Web } from "sp-pnp-js";
+
+// ...
+
+public render(): void {
+
+  let web = new Web(this.context.pageContext.web.absoluteUrl);
+
+  web.select("Title").getAs<{ Title: string }>().then(w => {
+
+    this.domElement.innerHTML = `Web Title: ${w.Title}<br /><br />Here:` + JSON.stringify(global._spPageContextInfo);
+  });
+}
+```
+
 ## Production Deployment
 
 SharePoint Framework makes use of the uglifyjs library when solution are packaged using the --ship flag. Unfortunately uglifyjs [does not support es6 syntax](https://github.com/mishoo/UglifyJS2/issues/448) so you will need to mark the sp-pnp-js library as an external [as described on the deployment page](https://github.com/SharePoint/PnP-JS-Core/wiki/Deployment#cdn-and-spfx).
