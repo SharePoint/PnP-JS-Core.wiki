@@ -81,6 +81,24 @@ w.select("Title").get().then(w => {
 });
 ```
 
+## Base Url
+
+The baseUrl property allows you to set a base URL that will be prepended to all requests. It should be absolute.
+
+```TypeScript
+pnp.setup({
+    baseUrl: "https://mytenant.sharepoint.com/sites/dev"
+});
+
+pnp.sp.web.get().then(w => {
+    // ...
+});
+```
+
+## SharePoint Framework Context
+
+As [described here](https://github.com/SharePoint/PnP-JS-Core/wiki/Using-sp--pnp-js-in-SharePoint-Framework#establish-context) the spfxContext property is used within an SPFx webpart to provide the correct context to the library. It should only be used within those scenarios and can be ignored in classic sites/pages.
+
 ## Configuration Interface Definition
 
 ```TypeScript
@@ -110,5 +128,15 @@ export interface LibraryConfiguration {
      * Defines a factory method used to create fetch clients
      */
     fetchClientFactory?: () => HttpClientImpl;
+
+    /**
+     * The base url used for all requests
+     */
+    baseUrl?: string;
+
+    /**
+     * Used to supply the current context from an SPFx webpart to the library
+     */
+    spfxContext?: any;
 }
 ```
