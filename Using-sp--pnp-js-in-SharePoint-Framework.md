@@ -36,7 +36,7 @@ public render(): void {
 
   web.select("Title").getAs<{ Title: string }>().then(w => {
 
-    this.domElement.innerHTML = `Web Title: ${w.Title}<br /><br />Here:` + JSON.stringify(global._spPageContextInfo);
+    this.domElement.innerHTML = `Web Title: ${w.Title}`;
   });
 }
 ```
