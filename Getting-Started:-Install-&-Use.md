@@ -69,7 +69,7 @@ $pnp.sp.web.select("Title").get()
 
 5. Add a Content Editor WebPart to a page within the site
 
-6. ** Set the url of the content editor webpart to "{PathToYourSite}/Style%20Library/pnptest.html"
+6. Set the url of the content editor webpart to "{PathToYourSite}/Style%20Library/pnptest.html"
 
 7. Open the page in chrome, and the webpart will display the Title of your site.
 
