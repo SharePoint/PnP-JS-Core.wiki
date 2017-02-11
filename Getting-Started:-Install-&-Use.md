@@ -19,7 +19,7 @@ pnp.sp.web.get().then(w => { // ... });
 ```
 
 #### Selectively Import
-Starting with 1.0.5 you can selectively import parts of the library much easier. This works for Site, Web, and many of the supporting classes. This also provides much better support for Webpack and similar bundlers.
+Starting with 1.0.5 you can selectively import parts of the library. This works for Site, Web, and many of the supporting classes. This also provides much better support for Webpack and similar bundlers.
 ```TypeScript
 import { Web } from "sp-pnp-js";
 let w = new Web("{Absolute Web Path}");
