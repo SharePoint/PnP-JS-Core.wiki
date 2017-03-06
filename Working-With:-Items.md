@@ -43,6 +43,15 @@ pnp.sp.web.lists.getByTitle("My List").items.add({
 });
 ```
 
+You can also set the content type id when you create an item as shown in the example below:
+
+```TypeScript
+pnp.sp.web.lists.getById("4D5A36EA-6E84-4160-8458-65C436DB765C").items.add({
+    Title: "Test 1",
+    ContentTypeId: "0x01030058FD86C279252341AB303852303E4DAF"
+});
+```
+
 ### Add Multiple Items
 
 ```TypeScript
