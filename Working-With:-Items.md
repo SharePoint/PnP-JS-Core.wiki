@@ -102,17 +102,16 @@ list.items.getById(1).update({
 import pnp from "sp-pnp-js";
 
 // you are getting back a collection here
-pnp.sp.web.lists.getByTitle("").items.top(3).filter("Title eq 'Not Updated'").get().then((items: any[]) => {
+pnp.sp.web.lists.getByTitle("MyList").items.top(1).filter("Title eq 'A Title'").get().then((items: any[]) => {
 
-    // see if we got something in that collection
+    // see if we got something
     if (items.length > 0) {
 
-        // update the first one in the array
-        items[0].update({
+        pnp.sp.web.lists.getByTitle("MyList").items.getById(items[0].Id).update({
             Title: "Updated Title",
         }).then(result => {
 
-            // here you have updated the item
+            // here you will have updated the item
             console.log(JSON.stringify(result));
         });
     }
