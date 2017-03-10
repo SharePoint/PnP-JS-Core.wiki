@@ -96,6 +96,29 @@ list.items.getById(1).update({
 });
 ```
 
+### Getting and updating a collection using filter
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+// you are getting back a collection here
+pnp.sp.web.lists.getByTitle("").items.top(3).filter("Title eq 'Not Updated'").get().then((items: any[]) => {
+
+    // see if we got something in that collection
+    if (items.length > 0) {
+
+        // update the first one in the array
+        items[0].update({
+            Title: "Updated Title",
+        }).then(result => {
+
+            // here you will have updated the item
+            console.log(JSON.stringify(result));
+        });
+    }
+});
+```
+
 ## Delete
 
 Delete is as simple as calling the .delete method. It optionally takes an eTag if you need to manage concurrency.
