@@ -112,7 +112,7 @@ pnp.sp.web.lists.getByTitle("").items.top(3).filter("Title eq 'Not Updated'").ge
             Title: "Updated Title",
         }).then(result => {
 
-            // here you will have updated the item
+            // here you have updated the item
             console.log(JSON.stringify(result));
         });
     }
