@@ -43,4 +43,4 @@ public render(): void {
 
 ## Production Deployment
 
-SharePoint Framework makes use of the uglifyjs library when solutions are packaged using the --ship flag. Unfortunately uglifyjs [does not support es6 syntax](https://github.com/mishoo/UglifyJS2/issues/448) so you will need to mark the sp-pnp-js library as an external [as described on the deployment page](https://github.com/SharePoint/PnP-JS-Core/wiki/Deployment#cdn-and-spfx).
+It is recommended that you make use of a CDN when deploying to production, but not required. This will shrink the size of your solution package and allow you to use the library across web parts without incurring the penalty of loading the file multiple times from within a bundle. You can find details on the [deployment page](https://github.com/SharePoint/PnP-JS-Core/wiki/Deployment#cdn-and-spfx).
