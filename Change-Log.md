@@ -1,3 +1,9 @@
+## 2.0.2 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/03/10/pnp-jscore-2-0-2/)
+
+* revert to es5 in npm package lib folder
+* caching of contextinfo correctly across requests
+* many fixes for reported issues as detailed in blog post
+
 ## 2.0.1 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/02/10/pnp-jscore-2-0-1/)
 
 * [updated guidance](https://github.com/SharePoint/PnP-JS-Core/wiki/Using-sp--pnp-js-in-SharePoint-Framework) on working with SharePoint Framework
