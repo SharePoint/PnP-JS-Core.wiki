@@ -2,17 +2,23 @@
 
 #### NPM Install
 
+This step will install the sp-pnp-js library into your project. The --save flag instructs npm to store a reference to the library in your package.json's dependencies section. You can read more on the [npm install command](https://docs.npmjs.com/getting-started/installing-npm-packages-locally).
+
 ```
 npm install sp-pnp-js --save
 ```
 
 #### Import to TypeScript file
 
+Within a code file you can import the library from "sp-pnp-js". This brings in the default export from the library, which is the root object. 
+
 ```TypeScript
 import pnp from "sp-pnp-js";
 ```
 
 #### Begin using the API
+
+You can read more on getting started using the library in our [basic operations](https://github.com/SharePoint/PnP-JS-Core/wiki/Basic--Operations) article in the [developer's guide](https://github.com/SharePoint/PnP-JS-Core/wiki/Developer-Guide).
 
 ```TypeScript
 pnp.sp.web.get().then(w => { // ... });
