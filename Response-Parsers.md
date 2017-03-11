@@ -28,7 +28,7 @@ pnp.sp.web.lists.getByTitle("test").items.select("ItemCount").get(ODataValue<num
 
 There are also parsers to handle files but you shouldn't need to use them directly, these are: TextFileParser, BlobFileParser, BufferFileParser, JSONFileParser. See the [[Working with Files]] article for more details on manipulating files.
 
-The final set of parsers are made to work with the getAs method. These allow you to merge the result data into one of the objects, such as list or an array of items. This allows you to merge the data results with your custom typed classes so you can make entities that match your list/item types or handle custom logic easily extending the library.
+The final set of parsers are made to work with the getAs method. These allow you to merge the result data into one of the objects, such as list or an array of items. This allows you to merge the data results with your typed classes so you can make entities that match your list/item types or handle custom logic easily extending the library.
 
 ```TypeScript
 import { List, Item, ODataEntity, ODataEntityArray } from "sp-pnp-js";
