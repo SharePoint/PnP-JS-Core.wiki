@@ -24,7 +24,7 @@ pnp.sp.web.lists.getByTitle("ExtensibilityExample").items.getAs<MyItem[]>().then
 });
 ```
 
-The next step is to update MyItem to extend the base Item class from the library. To do that we add the extends declaration. We also need to import some supporting classes in addition to the pnp default.
+The next step is to update MyItem to extend the base Item class from the library. To do that we add the extends declaration. This will grant all the methods of the Item base class to our MyItem class. We also need to import some supporting classes in addition to the pnp default.
 
 ```TypeScript
 import pnp,
@@ -35,12 +35,6 @@ import pnp,
 } from "sp-pnp-js";
 
 class MyItem extends Item {
-
-    // you need to match the constructor of the base class
-    constructor(baseUrl: string | Queryable, path?: string) {
-        super(baseUrl, path)
-    }
-
     public Id: number;
     public Title: string;
     public ProductNumber: string;
@@ -298,4 +292,5 @@ export function Example() {
 }
 ```
 
+Using this example you can extend the library to match your business objects and allowing you to easily bind to your framework of choice. For next steps check out the [knockoutjs sample](https://github.com/SharePoint/sp-dev-fx-webparts/tree/master/samples/knockout-sp-pnp-js) and the [article on parsers](https://github.com/SharePoint/PnP-JS-Core/wiki/Response-Parsers) to better understand the mechanics. Happy coding!
 
