@@ -1,19 +1,19 @@
-####[[Home]]
+#### [[Home]]
 
-#####Getting Started
+##### Getting Started
 - [Install & Use](https://github.com/OfficeDev/PnP-JS-Core/wiki/Getting-Started:-Install-&-Use)
 - **[[Developer Guide]]**
 - [[Learning Roadmap]]
 - [[Live Samples]]
 - [[Testing Against SharePoint]]
 
-#####Contribute
+##### Contribute
 - [Contribute](https://github.com/OfficeDev/PnP-JS-Core/wiki/Getting-Started:-Contribute)
 
-#####Resources
+##### Resources
 - [[SharePoint Framework Resources]]
 - [[Links]]
 
-#####About
+##### About
 - [[Vision]]
 - [[Change Log]]
