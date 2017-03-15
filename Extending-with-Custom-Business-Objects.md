@@ -59,4 +59,43 @@ pnp.sp.web.lists.getByTitle("ExtensibilityExample").items.getAs(ODataEntityArray
 });
 ```
 
+The upside is that we can now add functionality to our MyItem class and make use of it when binding our model. For example we will add a save method that wraps the library's update method.
 
+```TypeScript
+class MyItem extends Item {
+
+    // you need to match the constructor of the base class
+    constructor(baseUrl: string | Queryable, path?: string) {
+        super(baseUrl, path)
+    }
+
+    public Id: number;
+    public Title: string;
+    public ProductNumber: string;
+    public OrderDate: Date;
+    public OrderAmount: number;
+
+    // here we mask the update method to update our properties so we can set the values of our
+    // objects and save them without having to build the plain objects.
+    // this would also be an opportunity to manipulate any special field values
+    public save(): Promise<MyItem> {
+
+        // we could do a check here to see if we needed to update or create this item
+        // within the save method
+
+        return this.update({
+            Title: this.Title,
+            ProductNumber: this.ProductNumber,
+            OrderDate: this.OrderDate,
+            OrderAmount: this.OrderAmount
+        }).then(result => {
+
+            // using the as method to cast the result item as MyItem, which merges the
+            // data and a new instance of MyItem
+            return result.item.as(MyItem);
+        });
+    }
+}
+```
+
+Now that we have covered the basics below you will find the full example. This example can be run as a debug module following the [debugging guide](https://github.com/SharePoint/PnP-JS-Core/wiki/Debugging#debugging-library-features-in-code-using-node).
