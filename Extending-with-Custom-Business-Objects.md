@@ -30,7 +30,8 @@ The next step is to update MyItem to extend the base Item class from the library
 import pnp,
 {
     Queryable,
-    Item
+    Item,
+    ODataEntityArray
 } from "sp-pnp-js";
 
 class MyItem extends Item {
@@ -47,3 +48,15 @@ class MyItem extends Item {
     public OrderAmount: number;
 }
 ```
+
+The next step is to update our call to get the items to use the ODataEntityArray parser which will merge the data coming back from SharePoint with a new instance of our MyItem class. Meaning we will have an object that has all of the methods of Item, properties of MyItem, and the ability to chain additional operations.
+
+```TypeScript
+// here we type our result using the ODataEntityArray parser which will merge the data and object instance
+// and type the result appropriately.
+pnp.sp.web.lists.getByTitle("ExtensibilityExample").items.getAs(ODataEntityArray(MyItem)).then(items => {
+    console.log(items[0].OrderAmount);
+});
+```
+
+
