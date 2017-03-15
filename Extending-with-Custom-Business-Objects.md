@@ -24,7 +24,7 @@ pnp.sp.web.lists.getByTitle("ExtensibilityExample").items.getAs<MyItem[]>().then
 });
 ```
 
-The next step is to update MyItem to extend the base Item class from the library. To do that we make two changes, add the extends declaration and add a constructor to match the base class's. To ensure your custom type will chain correctly inside the framework it is important that you include this constructor definition. We also need to import some supporting classes in addition to the pnp default.
+The next step is to update MyItem to extend the base Item class from the library. To do that we add the extends declaration. We also need to import some supporting classes in addition to the pnp default.
 
 ```TypeScript
 import pnp,
@@ -64,11 +64,6 @@ The upside is that we can now add functionality to our MyItem class and make use
 ```TypeScript
 class MyItem extends Item {
 
-    // you need to match the constructor of the base class
-    constructor(baseUrl: string | Queryable, path?: string) {
-        super(baseUrl, path)
-    }
-
     public Id: number;
     public Title: string;
     public ProductNumber: string;
@@ -98,4 +93,209 @@ class MyItem extends Item {
 }
 ```
 
-Now that we have covered the basics below you will find the full example. This example can be run as a debug module following the [debugging guide](https://github.com/SharePoint/PnP-JS-Core/wiki/Debugging#debugging-library-features-in-code-using-node).
+Now that we have covered the basics below you will find the full example. This example can be run as a debug module following the [debugging guide](https://github.com/SharePoint/PnP-JS-Core/wiki/Debugging#debugging-library-features-in-code-using-node). The full example shows a custom Web, List, and Item implementation with a few different options for how to construct your objects. There a many ways you can organize the objects and place the methods - the below is just to show what is possible. You should do what fits best with your project and other frameworks to which you are binding. The _Example_ method is just there to run the code when you are debugging and shows the various methods in action.
+
+```TypeScript
+// use of relative paths to the modules when working in debug folder
+// switch to from "sp-pnp-js" when working in your project outside of
+// the debug folder
+import pnp,
+{
+    Queryable,
+    Logger,
+    LogLevel,
+    ListEnsureResult,
+    ODataEntityArray,
+    Web,
+    List,
+    Item,
+    ODataEntity
+} from "../src/pnp"
+
+class MyWeb extends Web {
+
+    // an example method to show how you can define a list at runtime in your custom objects and it will
+    // be created if it doesn't exist or get returned if it does
+    public getMyList(): Promise<MyList> {
+
+        // we could configure other options here
+        return pnp.sp.web.lists.ensure(MyList.ListTitle).then((ler: ListEnsureResult) => {
+
+            // here we can do things like add fields or setup views, etc when we first create the list.
+            if (ler.created) {
+
+                // create some extra fields in the list as an example and update our default view
+                // to include those fields, all in a batch
+                let batch = pnp.sp.web.createBatch();
+                ler.list.fields.inBatch(batch).addText("ProductNumber");
+                ler.list.fields.inBatch(batch).addDateTime("OrderDate");
+                ler.list.fields.inBatch(batch).addCurrency("OrderAmount");
+
+                return batch.execute().then(_ => {
+
+                    return ler.list.getListItemEntityTypeFullName().then(name => {
+
+                        let batch2 = pnp.sp.web.createBatch();
+
+                        // now we need to add some items, just for ExtensibilityExample
+                        ler.list.items.inBatch(batch2).add({ Title: "Item 1", ProductNumber: "1234", OrderDate: new Date(), OrderAmount: 123.45 }, name);
+                        ler.list.items.inBatch(batch2).add({ Title: "Item 2", ProductNumber: "1234", OrderDate: new Date(), OrderAmount: 123.45 }, name);
+                        ler.list.items.inBatch(batch2).add({ Title: "Item 3", ProductNumber: "1234", OrderDate: new Date(), OrderAmount: 123.45 }, name);
+                        ler.list.items.inBatch(batch2).add({ Title: "Item 4", ProductNumber: "1234", OrderDate: new Date(), OrderAmount: 123.45 }, name);
+                        ler.list.items.inBatch(batch2).add({ Title: "Item 5", ProductNumber: "1234", OrderDate: new Date(), OrderAmount: 123.45 }, name);
+                        ler.list.items.inBatch(batch2).add({ Title: "Item 6", ProductNumber: "1234", OrderDate: new Date(), OrderAmount: 123.45 }, name);
+
+                        return batch2.execute().then(_ => {
+
+                            // using the as method to "cast" the list as type MyList
+                            return ler.list.as(MyList);
+                        });
+                    });
+                });
+
+            } else {
+
+                // using the as method to "cast" the list as type MyList
+                return ler.list.as(MyList);
+            }
+        });
+
+    }
+}
+
+class MyList extends List {
+
+    public static ListTitle = "ExtensibilityExample";
+
+    public getTop5Items(): Promise<MyItem[]> {
+
+        // casting the web to our web type
+        return pnp.sp.web.as(MyWeb).getMyList().then(list => {
+
+            return list.items.orderBy("Created").top(5).select.call(list.items, MyItem.Fields).getAs(ODataEntityArray(MyItem));
+        });
+    }
+
+    public addMyItem(title: string, productNumber: string, orderDate: Date, orderAmount: number): Promise<MyItem> {
+
+        return pnp.sp.web.as(MyWeb).getMyList().then(list => {
+
+            return list.items.add({
+                Title: title,
+                ProductNumber: productNumber,
+                OrderDate: orderDate,
+                OrderAmount: orderAmount
+            }).then(result => {
+
+                return result.item.as(MyItem);
+            });
+        });
+    }
+}
+
+class MyItem extends Item {
+
+    public static Fields = ["Id", "Title", "ProductNumber", "OrderDate", "OrderAmount"];
+
+    public Id: number;
+    public Title: string;
+    public ProductNumber: string;
+    public OrderDate: Date;
+    public OrderAmount: number;
+
+    // this is an example of using a static method to begin a chain and act as short hand for getting a list
+    // and getting an item from that list by id. See exmple below for usage
+    public static byId(id: number): Promise<MyItem> {
+        return pnp.sp.web.as(MyWeb).getMyList().then(list => {
+            return list.items.getById(id).getAs(ODataEntity(MyItem));
+        });
+    }
+
+    // override get to enfore select for our fields to always optimize
+    // but allow it to be overridden by any supplied values
+    public get(): Promise<MyItem> {
+
+        // use apply and call to manipulate the request into the form we want
+
+        // if another select isn't in place, let's default to only ever getting our fields.
+        const query = this._query.getKeys().indexOf("$select") > -1 ? this : this.select.apply(this, MyItem.Fields);
+
+        // call the base get, but in our case pass the appropriate ODataEntity def so we are returning
+        // a MyItem instance
+        return super.get.call(query, ODataEntity(MyItem), arguments[1] || {});
+    }
+
+    // here we wrap the update method so we can set the value on our
+    // object and save them without having to build the plain objects.
+    // this would also be an opportunity to manipulate any special field values
+    public save(): Promise<MyItem> {
+
+        // we could do a check here to see if we needed to update or create this item
+        // within the save method
+
+        return this.update({
+            Title: this.Title,
+            ProductNumber: this.ProductNumber,
+            OrderDate: this.OrderDate,
+            OrderAmount: this.OrderAmount
+        }).then(result => {
+
+            return result.item.as(MyItem);
+        });
+    }
+}
+
+
+
+// this is just a debug method to run our code
+export function Example() {
+    Logger.activeLogLevel = LogLevel.Warning;
+
+    // inject our type into the method chain
+    pnp.sp.web.as(MyWeb).getMyList().then((list: MyList) => {
+
+        list.getTop5Items().then((items: MyItem[]) => {
+
+            Logger.write(`The array had ${items.length} items.`, LogLevel.Warning);
+            Logger.write(`The first item is: ${items[0].Title} for $${items[0].OrderAmount}`, LogLevel.Warning);
+
+            // in this case items[0] will be of type MyItem
+            // here using the standard update method and passing in the plain object
+            items[0].update({
+                OrderAmount: 4323.05,
+            }).then(iur => {
+
+                // calling our custom get method override when we get an item's details. 
+                iur.item.as(MyItem).get().then(result => {
+
+                    Logger.write(`After update and get we have ${result.Title} for $${result.OrderAmount}`, LogLevel.Warning);
+
+                    // now we update the object via the properties and our custom save method
+                    // to compare the two approaches
+                    result.Title = "Now I am updating the title";
+                    result.ProductNumber = "9876";
+                    result.save();
+                });
+            });
+
+            // here we will use the static byId method of MyItem and chain from that 
+            MyItem.byId(2).then(item => {
+                item.Title = "And this is item id 2 updated.";
+                item.save();
+            });
+
+            // use our custom create method to add a new item
+            pnp.sp.web.as(MyWeb).getMyList().then(list => {
+
+                list.addMyItem("Created Item", "1234", new Date(), 34.99).then(myNewItem => {
+
+                    console.log(JSON.stringify(myNewItem));
+                });
+            });
+        });
+    });
+
+}
+```
+
+
