@@ -16,6 +16,7 @@ This page serves as the index to the developer guides currently available. We ar
 
 * [Batching](Batching)
 * [Caching](Caching)
+* [Logging](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Logging)
 * [Debugging](Debugging)
 * [Deployment](Deployment)
 
