@@ -166,4 +166,31 @@ pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").unsh
 
 **Applies to: Item, Folder, File**
 
+```TypeScript
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").deleteSharingLinkByKind(SharingLinkKind.AnonymousEdit).then((result: SharingResult) => {
 
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
+## unshareLink
+
+**Applies to: Item, Folder, File**
+
+```TypeScript
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").unshareLink(SharingLinkKind.AnonymousEdit).then(_ => {
+
+    console.log("done");
+}).catch(e => {
+    console.error(e);
+});
+
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").unshareLink(SharingLinkKind.AnonymousEdit, "12345").then(_ => {
+
+    console.log("done");
+}).catch(e => {
+    console.error(e);
+});
+```
