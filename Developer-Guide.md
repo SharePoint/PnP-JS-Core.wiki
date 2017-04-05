@@ -29,6 +29,7 @@ This page serves as the index to the developer guides currently available. We ar
 * [Features](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Features)
 * [Fields](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Fields)
 * [Permissions](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Permissions)
+* [Sharing](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Sharing)
 
 ### Advanced Topics
 
