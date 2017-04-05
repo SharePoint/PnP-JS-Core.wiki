@@ -1,0 +1,91 @@
+**_Note: This API is still considered "beta" meaning it may change. It is also only supported in SharePoint Online._**
+
+One of the newer abilities in SharePoint is the ability to share webs, files, or folders with both internal and external folks. These capabilities were added to sp=pnp-js in the 2.0.3 release. It is important to remember that these settings are managed at the tenant level and override anything you may supply as an argument to these methods. If you receive an _InvalidOperationException_ when using these methods please check your tenant sharing settings to ensure sharing is not blocked before submitting an issue.
+
+## getShareLink
+
+**Applies to: Item, Folder, File**
+
+Creates a sharing link for the given resource with an optional expiration.
+
+```TypeScript
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/folder1").getShareLink(SharingLinkKind.AnonymousView).then(result: ShareLinkResponse => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/folder1").getShareLink(SharingLinkKind.AnonymousView, Util.dateAdd(new Date(), "day", 5)).then(result: ShareLinkResponse => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
+## shareWith
+
+**Applies to: Item, Folder, File, Web**
+
+Shares the given resource with the specified permissions (View or Edit) and optionally sends an email to the users. You can supply a single string for the loginnames parameter or an array of loginnames. The folder method takes an optional parameter "shareEverything" which determines if the shared permissions are pushed down to all items in the folder, even those with unique permissions.
+
+```TypeScript
+pnp.sp.web.shareWith("i:0#.f|membership|user@site.com").then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+
+pnp.sp.web.shareWith("i:0#.f|membership|user@site.com", SharingRole.Edit).then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/folder1").shareWith("i:0#.f|membership|user@site.com").then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").shareWith("i:0#.f|membership|user@site.com", SharingRole.Edit, true, true).then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/Shared Documents/test.txt").shareWith("i:0#.f|membership|user@site.com").then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/Shared Documents/test.txt").shareWith("i:0#.f|membership|user@site.com", SharingRole.Edit).then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
+## shareObject & shareObjectRaw
+
+**Applies to: Web**
+
+Allows you to share any shareable object in a web by providing the appropriate parameters. These two methods differ in that shareObject will try and fix up your query based on the supplied parameters where shareObjectRaw will send your supplied json object directly to the server. The later method is provided for the greatest amount of flexibility.
+
+```TypeScript
+pnp.sp.web.shareObject("https://mysite.sharepoint.com/sites/dev/Docs/test.txt", "i:0#.f|membership|user@site.com", SharingRole.View).then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
