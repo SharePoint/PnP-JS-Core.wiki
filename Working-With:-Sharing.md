@@ -1,4 +1,4 @@
-**_Note: This API is still considered "beta" meaning it may change. It is also only supported in SharePoint Online._**
+**_Note: This API is still considered "beta" meaning it may change. It is also supported only in SharePoint Online._**
 
 One of the newer abilities in SharePoint is the ability to share webs, files, or folders with both internal and external folks. These capabilities were added to sp=pnp-js in the 2.0.3 release. It is important to remember that these settings are managed at the tenant level and override anything you may supply as an argument to these methods. If you receive an _InvalidOperationException_ when using these methods please check your tenant sharing settings to ensure sharing is not blocked before submitting an issue.
 
