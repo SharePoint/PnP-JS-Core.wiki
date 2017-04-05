@@ -87,5 +87,83 @@ pnp.sp.web.shareObject("https://mysite.sharepoint.com/sites/dev/Docs/test.txt", 
 }).catch(e => {
     console.error(e);
 });
+
+pnp.sp.web.shareObjectRaw({
+    url: "https://mysite.sharepoint.com/sites/dev/Docs/test.txt",
+    peoplePickerInput: [{ Key: "i:0#.f|membership|user@site.com" }],
+    roleValue: "role: 1973741327",
+    groupId: 0,
+    propagateAcl: false,
+    sendEmail: true,
+    includeAnonymousLinkInEmail: false,
+    emailSubject: "subject",
+    emailBody: "body",
+    useSimplifiedRoles: true,
+});
 ```
+
+## checkSharingPermissions
+
+**Applies to: Item, Folder, File**
+
+Checks Permissions on the list of Users and returns back role the users have on the Item.
+
+```TypeScript
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").checkSharingPermissions([{ alias: "i:0#.f|membership|user@site.com" }]).then((result: SharingEntityPermissions[]) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
+## getSharingInformation
+
+**Applies to: Item, Folder, File**
+
+Get Sharing Information.
+
+```TypeScript
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getSharingInformation().then((result: SharingInformation) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
+## getObjectSharingSettings
+
+**Applies to: Item, Folder, File**
+
+Gets the sharing settings
+
+```TypeScript
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getObjectSharingSettings().then((result: ObjectSharingSettings) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
+## unshare
+
+**Applies to: Item, Folder, File**
+
+Unshares a given resource
+
+```TypeScript
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").unshare().then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
+## deleteSharingLinkByKind
+
+**Applies to: Item, Folder, File**
+
 
