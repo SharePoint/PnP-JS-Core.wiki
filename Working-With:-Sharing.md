@@ -102,6 +102,19 @@ pnp.sp.web.shareObjectRaw({
 });
 ```
 
+## unshareObject
+
+**Applies to: Web**
+
+```TypeScript
+pnp.sp.web.unshareObject("https://mysite.sharepoint.com/sites/dev/Docs/test.txt").then((result: SharingResult) => {
+
+    console.log(result);
+}).catch(e => {
+    console.error(e);
+});
+```
+
 ## checkSharingPermissions
 
 **Applies to: Item, Folder, File**
