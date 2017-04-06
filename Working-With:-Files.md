@@ -111,6 +111,8 @@ _Added in 2.0.3_
 
 This method allows you to get the item associated with this file. You can optionally specify one or more select fields. The result will be merged with a new Item instance so you will have both the returned property values and chaining ability in a single object.
 
+You can also supply a generic typing parameter and the resulting type will be a union type of Item and the generic type parameter. This allows you to have proper intellisense and type checking.
+
 ```TypeScript
 pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getItem().then(item => {
 
@@ -123,6 +125,19 @@ pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getI
 });
 
 pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getItem().then(item => {
+
+    // you can also chain directly off this item instance
+    item.getCurrentUserEffectivePermissions().then(perms => {
+
+        console.log(perms);
+    });
+});
+
+// also supports typing the objects so your type will be a union type
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getItem<{ Id: number, Title: string }>("Id", "Title").then(item => {
+
+    // I get intellisense and proper typing of my returned object
+    console.log(`Id: ${item.Id} -- ${item.Title}`);
 
     // you can also chain directly off this item instance
     item.getCurrentUserEffectivePermissions().then(perms => {
