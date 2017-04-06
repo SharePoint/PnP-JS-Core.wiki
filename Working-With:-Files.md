@@ -136,10 +136,10 @@ pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getI
 // also supports typing the objects so your type will be a union type
 pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getItem<{ Id: number, Title: string }>("Id", "Title").then(item => {
 
-    // I get intellisense and proper typing of my returned object
+    // You get intellisense and proper typing of my returned object
     console.log(`Id: ${item.Id} -- ${item.Title}`);
 
-    // you can also chain directly off this item instance
+    // You can also chain directly off this item instance
     item.getCurrentUserEffectivePermissions().then(perms => {
 
         console.log(perms);
