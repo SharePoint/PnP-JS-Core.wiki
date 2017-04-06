@@ -105,5 +105,30 @@ export interface ChunkedFileUploadProgressData {
 
 This property controls the size of the individual chunks and is defaulted to 10485760 bytes (10 MB). You can adjust this based on your bandwidth needs - especially if writing code for mobile uploads or you are seeing frequent timeouts.
 
+## getItem
 
+_Added in 2.0.3_
+
+This method allows you to get the item associated with this file. You can optionally specify one or more select fields. The result will be merged with a new Item instance so you will have both the returned property values and chaining ability in a single object.
+
+```TypeScript
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getItem().then(item => {
+
+    console.log(item);
+});
+
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getItem("Title", "Modified").then(item => {
+
+    console.log(item);
+});
+
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getItem().then(item => {
+
+    // you can also chain directly off this item instance
+    item.getCurrentUserEffectivePermissions().then(perms => {
+
+        console.log(perms);
+    });
+});
+```
 
