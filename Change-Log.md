@@ -1,3 +1,14 @@
+## 2.0.3 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/04/07/pnp-jscore-2-0-3-sp-pnp-js/)
+
+* Added support for sharing api (BETA)
+* Added support for related items management
+* Added ability to alias parameters in all queries
+* Added support for determining user permissions
+* Added support for multiple files when adding attachments
+* Fixed issue with batch concurrency / timing
+* Fixed issue related to babel and webpack when using latest babel version
+* Fixed issue with errors being swallowed by the library
+
 ## 2.0.2 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/03/10/pnp-jscore-2-0-2/)
 
 * revert to es5 in npm package lib folder
