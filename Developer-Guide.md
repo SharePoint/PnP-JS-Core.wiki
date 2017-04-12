@@ -35,6 +35,7 @@ This page serves as the index to the developer guides currently available. We ar
 
 ### Advanced Topics
 
+* [Install beta Versions](https://github.com/SharePoint/PnP-JS-Core/wiki/Install-beta-Versions)
 * [Extending with Custom Business Objects](https://github.com/SharePoint/PnP-JS-Core/wiki/Extending-with-Custom-Business-Objects)
 * [Custom HttpClientImpl](Custom-HttpClientImpl)
 * [Gulp Tasks](Gulp-Tasks)
