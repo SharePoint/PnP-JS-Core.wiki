@@ -26,6 +26,21 @@ pnp.sp.web.lists.getByTitle("My List").items.select("Title", "Description").top(
 });
 ```
 
+### Retrieving Lookup Fields
+
+When working with lookup fields you need to use the expand operator along with select to get the related fields from the lookup column. This works for both the items collection and item instances.
+
+```TypeScript
+pnp.sp.web.lists.getByTitle("LookupList").items.select("Title", "Lookup/Title", "Lookup/ID").expand("Lookup").get().then(d => {
+
+    console.log(d);
+});
+
+pnp.sp.web.lists.getByTitle("LookupList").items.getById(1).select("Title", "Lookup/Title", "Lookup/ID").expand("Lookup").get().then(d => {
+
+    console.log(d);
+});
+```
 ## Add Items
 
 There are several ways to add items to a list. The simplest just uses the _add_ method of the items collection passing in the properties as a plain object.
