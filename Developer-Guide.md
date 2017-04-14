@@ -23,16 +23,16 @@ This page serves as the index to the developer guides currently available. We ar
 ### Guides
 
 * [Alias Parameters](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Aliased-Parameters)
-* [Webs](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Webs)
-* [List Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Items)
-* [Files](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Files)
 * [Attachments](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Attachments)
 * [Features](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Features)
 * [Fields](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Fields)
+* [Files](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Files)
+* [List Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Items)
 * [Permissions](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Permissions)
-* [Sharing](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Sharing)
 * [Related Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Related-Items)
+* [Sharing](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Sharing)
 * [Views](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Views)
+* [Webs](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Webs)
 
 ### Advanced Topics
 
