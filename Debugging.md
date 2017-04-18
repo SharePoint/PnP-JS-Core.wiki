@@ -2,7 +2,7 @@ With the release of 2.0 we wanted to enhance the debugging story for the library
 
 ## Debugging Library Features in Code using Node
 
-The easiest way to debug the library when working on new features is using F5 in Visual Studio Code. This uses the [launch.json](../blob/master/.vscode/launch.json) file to build and run the library using [debug/debug.ts](../blob/master/src/debug/debug.ts) as the program entry. You can add any number of files to this directory and they will be ignored by git, however the debug.ts file is not, so please ensure you don't commit any login information.
+The easiest way to debug the library when working on new features is using F5 in Visual Studio Code. This uses the [launch.json](../blob/master/.vscode/launch.json) file to build and run the library using [debug/debug.ts](../blob/master/debug/debug.ts) as the program entry. You can add any number of files to this directory and they will be ignored by git, however the debug.ts file is not, so please ensure you don't commit any login information.
 
 ### Setup settings.js
 
