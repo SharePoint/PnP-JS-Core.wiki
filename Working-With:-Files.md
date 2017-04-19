@@ -7,16 +7,16 @@ Reading files from the client using REST is covered in the below examples. The i
 ```typescript
 import pnp from "sp-pnp-js";
 
-pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.avi").getBlob(blob: Blob => {});
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.avi").getBlob().then((blob: Blob) => {});
 
-pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.avi").getBuffer(buffer: ArrayBuffer => {});
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.avi").getBuffer().then((buffer: ArrayBuffer) => {});
 
-pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.json").getJSON(json: any => {});
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.json").getJSON().then((json: any) => {});
 
-pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.txt").getText(text: string => {});
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/documents/file.txt").getText().then((text: string) => {});
 
 // all of these also work from a file object no matter how you access it
-pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/documents").files.getByName("file.txt").getText(text: string => {});
+pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/documents").files.getByName("file.txt").getText().then((text: string) => {});
 ```
 
 ## Adding Files
