@@ -2,7 +2,7 @@ This page serves as the index to the developer guides currently available. We ar
 
 ### Coming from 1.0.* to 2.0.*
 
-#### [Start Here](Moving-from-1.0.*-to-2.0.0)
+#### [Start Here](https://github.com/SharePoint/PnP-JS-Core/wiki/Moving-from-1.0.*-to-2.0.*)
 
 ### Getting Started
 
