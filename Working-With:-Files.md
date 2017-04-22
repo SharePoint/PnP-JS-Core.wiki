@@ -133,13 +133,43 @@ pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").ap
 // deny with no comment
 pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").deny().then(_ => {
 
-    console.log("File approved!");
+    console.log("File denied!");
 });
 
 // deny with a supplied comment.
 pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").deny("Deny comment").then(_ => {
 
-    console.log("File approved!");
+    console.log("File denied!");
+});
+```
+
+## Publish and Unpublish
+
+You can both publish and unpublish a file using the library. Both methods take an optional comment argument.
+
+```TypeScript
+// publish with no comment
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").publish().then(_ => {
+
+    console.log("File published!");
+});
+
+// publish with a supplied comment.
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").publish("Publish comment").then(_ => {
+
+    console.log("File published!");
+});
+
+// unpublish with no comment
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").unpublish().then(_ => {
+
+    console.log("File unpublished!");
+});
+
+// unpublish with a supplied comment.
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").unpublish("Unpublish comment").then(_ => {
+
+    console.log("File unpublished!");
 });
 ```
 
