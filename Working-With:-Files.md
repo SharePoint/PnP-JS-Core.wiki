@@ -107,7 +107,7 @@ pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").ch
 });
 ```
 
-### Check out
+### Check Out
 
 Check out takes no arguments.
 
