@@ -77,6 +77,59 @@ web.getFileByServerRelativeUrl("/sites/dev/documents/test.txt").setContent("New 
 
 web.getFileByServerRelativeUrl("/sites/dev/documents/test.mp4").setContentChunked(file);
 ```
+## Check in, Check out, and Approve
+
+The library provides helper methods for checking in, checking out, and approving files. Examples of these methods are shown below.
+
+### Check In
+
+Check in takes two optional arguments, comment and check in type.
+
+```TypeScript
+import pnp, { CheckinType } from "sp-pnp-js";
+
+// default options with empty comment and CheckinType.Major
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").checkin().then(_ => {
+
+    console.log("File checked in!");
+});
+
+// supply a comment (< 1024 chars) and using default check in type CheckinType.Major
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").checkin("A comment").then(_ => {
+
+    console.log("File checked in!");
+});
+
+// Supply both comment and check in type
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").checkin("A comment", CheckinType.Overwrite).then(_ => {
+
+    console.log("File checked in!");
+});
+```
+
+### Check out
+
+Check out takes no arguments.
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").checkout().then(_ => {
+
+    console.log("File checked out!");
+});
+```
+
+### Approve
+
+You can also approve files in libraries that require it using the approve command. It takes a single required argument of comment.
+
+```TypeScript
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").approve("Approval Comment").then(_ => {
+
+    console.log("File approved!");
+});
+```
 
 ## Advanced Upload Options
 
