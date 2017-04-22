@@ -77,7 +77,7 @@ web.getFileByServerRelativeUrl("/sites/dev/documents/test.txt").setContent("New 
 
 web.getFileByServerRelativeUrl("/sites/dev/documents/test.mp4").setContentChunked(file);
 ```
-## Check in, Check out, and Approve
+## Check in, Check out, and Approve & Deny
 
 The library provides helper methods for checking in, checking out, and approving files. Examples of these methods are shown below.
 
@@ -120,12 +120,24 @@ pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").ch
 });
 ```
 
-### Approve
+### Approve and Deny
 
-You can also approve files in libraries that require it using the approve command. It takes a single required argument of comment.
+You can also approve or deny files in libraries that use approval. Approve takes a single required argument of comment, the comment is optional for deny.
 
 ```TypeScript
 pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").approve("Approval Comment").then(_ => {
+
+    console.log("File approved!");
+});
+
+// deny with no comment
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").deny().then(_ => {
+
+    console.log("File approved!");
+});
+
+// deny with a supplied comment.
+pnp.sp.web.getFileByServerRelativeUrl("/sites/dev/shared documents/file.txt").deny("Deny comment").then(_ => {
 
     console.log("File approved!");
 });
