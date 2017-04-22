@@ -2,7 +2,7 @@ As we move to 2.0.0 it represents a breaking change from the 1.0.* versions - th
 
 ### Update [Node](https://nodejs.org) to 6.9.* (latest LTS version)
 
-This allows support for es6 modules in the lib folder as well as [supporting](http://node.green/) a broad range of JavaScript modern features in node. The use of es6 modules also makes it possible to work with webpack 2 and other modern package managers to optimize your build. If you are concerned about compatibility with older projects you can use [nvm](https://github.com/creationix/nvm) or [nvm-windows](https://github.com/coreybutler/nvm-windows) to manage multiple versions of node.
+This supports [a broad range](http://node.green/) of JavaScript modern features in node. If you are concerned about compatibility with older projects you can use [nvm](https://github.com/creationix/nvm) or [nvm-windows](https://github.com/coreybutler/nvm-windows) to manage multiple versions of node.
 
 ### Update how you use NodeFetchClient or SPRequestExecutorClient
 
