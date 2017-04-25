@@ -30,6 +30,7 @@ This page serves as the index to the developer guides currently available. We ar
 * [List Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Items)
 * [Permissions](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Permissions)
 * [Related Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Related-Items)
+* [Search](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Search)
 * [Sharing](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Sharing)
 * [Views](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Views)
 * [Webs](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Webs)
