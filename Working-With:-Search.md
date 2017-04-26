@@ -30,6 +30,8 @@ pnp.sp.search(<SearchQuery>{
 
 ## Paging with SearchResults.getPage
 
+_Added in 2.0.5_
+
 Paging is controlled by a start row and page size parameter. You can specify both arguments in your initial query however you can use the getPage method to jump to any page. The second parameter page size is optional and will use the previous RowLimit or default to 10.
 
 ```TypeScript
