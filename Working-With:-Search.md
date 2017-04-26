@@ -28,6 +28,49 @@ pnp.sp.search(<SearchQuery>{
 });
 ```
 
+## Paging with SearchResults.getPage
+
+Paging is controlled by a start row and page size parameter. You can specify both arguments in your initial query however you can use the getPage method to jump to any page. The second parameter page size is optional and will use the previous RowLimit or default to 10.
+
+```TypeScript
+import pnp, { SearchQueryBuilder, SearchResults } from "sp-pnp-js";
+
+// this will hold our current results
+let currentResults: SearchResults = null;
+let page = 0;
+
+// triggered on page load through some means
+function onStart() {
+
+    // construct our query that will be throughout the paging process, likely from user input
+    const q = SearchQueryBuilder.create("test").rowLimit(5);
+    pnp.sp.search(q).then((r: SearchResults) => {
+
+        currentResults = r; // update the current results
+        page = 0; // reset if needed
+        // update UI with data...
+    });
+}
+
+// triggered by an event
+function next() {
+    currentResults.getPage(++page).then((r: SearchResults) => {
+
+        currentResults = r; // update the current results
+        // update UI with data...
+    });
+}
+
+// triggered by an event
+function prev() {
+    currentResults.getPage(--page).then((r: SearchResults) => {
+
+        currentResults = r; // update the current results
+        // update UI with data...
+    });
+}
+```
+
 ## SearchQueryBuilder
 
 _Added in 2.0.5_
