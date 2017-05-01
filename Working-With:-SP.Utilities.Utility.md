@@ -123,6 +123,7 @@ pnp.sp.utility.expandGroupsToPrincipals(["Dev Owners", "Dev Members"], 10).then(
 
 ## createWikiPage
 
+```TypeScript
 import pnp, { CreateWikiPageResult } from "sp-pnp-js";
 
 pnp.sp.utility.createWikiPage({
@@ -139,6 +140,7 @@ pnp.sp.utility.createWikiPage({
         console.log(f);
     });
 });
+```
 
 ## Call Other Methods
 
