@@ -54,7 +54,7 @@ web.get().then(w => {
 
 ## Open Web By Id
 
-_ Added in 2.0.5 _
+_Added in 2.0.5_
 
 Support for the open web by id method of site was added in 2.0.5. Because this method is a POST request you can chain off it directly. You will get back the full web properties in the data property of the return object. You can also chain directly off the returned Web instance on the web property.
 
