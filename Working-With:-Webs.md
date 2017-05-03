@@ -59,7 +59,7 @@ _Added in 2.0.5_
 Support for the open web by id method of site was added in 2.0.5. Because this method is a POST request you can chain off it directly. You will get back the full web properties in the data property of the return object. You can also chain directly off the returned Web instance on the web property.
 
 ```TypeScript
-pnp.sp.site.openWebById("155cb453-90f5-482e-a380-cee1ff383a9e").then(w => {
+pnp.sp.site.openWebById("111ca453-90f5-482e-a381-cee1ff383c9e").then(w => {
 
     //we got all the data from the web as well
     console.log(w.data);
