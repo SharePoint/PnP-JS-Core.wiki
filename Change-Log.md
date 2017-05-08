@@ -1,3 +1,18 @@
+## 2.0.5 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/05/08/pnp-jscore-2-0-5-sp-pnp-js2-0-5/)
+
+* Fix for blocking bug in spfx (in 2.0.4 out of band release)
+* Fix for batch execution order (in 2.0.4 out of band release)
+* Added support for the webinfos method
+* Added SearchBuiltInSourceId class
+* Added support for static utility methods such as sendEmail, resolvePrincipals, and searchPrincipals.
+* Added support for openWebById method on Site
+* Added SearchQueryBuilder allowing you to build queries with a fluent interface
+* Added getPage method on SearchResults class as well as additional types for search 
+
+## 2.0.4
+
+This was an out of band release to fix a blocking issue with SPFx. [[PR](https://github.com/SharePoint/PnP-JS-Core/pull/419)]
+
 ## 2.0.3 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/04/07/pnp-jscore-2-0-3-sp-pnp-js/)
 
 * Added support for sharing api (BETA)
