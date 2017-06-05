@@ -83,7 +83,7 @@ w.select("Title").get().then(w => {
 
 ## Base Url
 
-The baseUrl property allows you to set a base URL that will be prepended to all requests. It should be absolute. This is also useful when operating with a _spPageContextInfo variable from which we can guess the path.
+The baseUrl property allows you to set a base URL that will be prepended to all requests. It should be absolute. This is also useful when operating without an _spPageContextInfo variable from which we can guess the path.
 
 ```TypeScript
 pnp.setup({
