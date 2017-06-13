@@ -1,3 +1,14 @@
+## 2.0.6 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/06/13/pnp-jscore-2-0-6-sp-pnp-js2-0-6/)
+
+* Updated all project dependencies and made associated updates
+* Do not get request digest when access token exists
+* Added support for SiteAssets as special path
+* Added methods to manage web parts
+* Fixed issue with missing headers in digest request
+* Fixed issue with getPage search method
+* Handle verbose mode in getWPOI Url
+* Documentation fixes/updates
+
 ## 2.0.5 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/05/08/pnp-jscore-2-0-5-sp-pnp-js2-0-5/)
 
 * Fix for blocking bug in spfx (in 2.0.4 out of band release)
