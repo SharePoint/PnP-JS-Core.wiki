@@ -97,7 +97,7 @@ pnp.sp.web.get().then(w => {
 
 ## SharePoint Framework Context
 
-As [described here](https://github.com/SharePoint/PnP-JS-Core/wiki/Using-sp--pnp-js-in-SharePoint-Framework#establish-context) the spfxContext property is used within an SPFx webpart to provide the correct context to the library. It should only be used within those scenarios and can be ignored in classic sites/pages.
+As [described here](https://github.com/SharePoint/PnP-JS-Core/wiki/Using-sp-pnp-js-in-SharePoint-Framework#establish-context) the spfxContext property is used within an SPFx webpart to provide the correct context to the library. It should only be used within those scenarios and can be ignored in classic sites/pages.
 
 ## Configuration Interface Definition
 
