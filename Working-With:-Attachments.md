@@ -41,6 +41,31 @@ item.attachmentFiles.add("file2.txt", "Here is my content").then(v => {
 });
 ```
 
+## Add Multiple
+
+This method allows you to pass an array of AttachmentFileInfo plain objects that will be added one at a time as attachments. Essentially automating the promise chaining.
+
+```TypeScript
+const list = pnp.sp.web.lists.getByTitle("MyList");
+
+var fileInfos: AttachmentFileInfo[] = [];
+
+fileInfos.push({
+    name: "My file name 1",
+    content: "string, blob, or array"
+});
+
+fileInfos.push({
+    name: "My file name 2",
+    content: "string, blob, or array"
+});
+
+list.items.getById(2).attachmentFiles.addMultiple(fileInfos).then(r => {
+
+    console.log(r);
+});
+```
+
 ## Read Attachment Content
 
 You can read the content of an attachment as a string, Blob, ArrayBuffer, or json using the methods supplied.
