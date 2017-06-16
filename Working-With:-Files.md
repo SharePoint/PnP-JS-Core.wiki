@@ -242,5 +242,3 @@ pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents/test").getI
         console.log(perms);
     });
 });
-```
-```
