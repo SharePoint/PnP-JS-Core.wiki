@@ -140,3 +140,57 @@ export interface LibraryConfiguration {
     spfxContext?: any;
 }
 ```
+
+# configure Method
+
+_Added: 2.0.7_
+
+Using the configure method you can now create reusable objects with different configurations - or easily store a set of reusable configurations you can apply as needed within your application. You could create and share this configuration object within your application.
+
+```TypeScript
+// we can supply options and a baseUrl at the root level
+const mySP = pnp.sp.configure({
+    headers: {
+        "X-Header": "My header"
+    }
+}, "https://mytenant.sharepoint.com");
+
+// now everything we chain off mySP will inherit these options
+mySP.web.get().then(w => { /*...*/ });
+
+mySP.web.lists.get().then(l => { /*...*/ });
+
+
+// we can now also override the settings anywhere in the chain
+// you cannot set a new baseUrl at this level
+mySP.web.lists.configure({
+    headers: {
+        "X-Header": "Replace value"
+    }
+}).get().then(l => { /*...*/ });
+
+// works as well from the root
+pnp.sp.web.lists.configure({
+    headers: {
+        "X-Header": "Replace value"
+    },
+    cache: "no-cache",
+    credentials: "same-origin",
+    mode: "cors"
+}).get().then(l => { /*...*/ });
+```
+
+## ConfigOptions interface
+
+```TypeScript
+export interface ConfigOptions {
+    headers?: string[][] | { [key: string]: string };
+    mode?: "navigate" | "same-origin" | "no-cors" | "cors";
+    credentials?: "omit" | "same-origin" | "include";
+    cache?: "default" | "no-store" | "reload" | "no-cache" | "force-cache" | "only-if-cached";
+}
+```
+
+
+
+
