@@ -1,3 +1,14 @@
+## 2.0.7 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/07/11/pnp-jscore-2-0-7-sp-pnp-js2-0-7/)
+
+* Added configure method for per-request settings
+* Fix for requireSignin parameter in sharing
+* Fix header casing issue with batching
+* Fixed issue with date formats in certain time zones
+* Handle verbose odata mode in getUserEffectivePermissions
+* Fixed issue when chaining off the Item returned by getItem
+* Fixing issue with SearchRequest property casing [PR][Issue]
+* Updated project references & made any associated changes [PR]
+
 ## 2.0.6 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/06/13/pnp-jscore-2-0-6-sp-pnp-js2-0-6/)
 
 * Updated all project dependencies and made associated updates
