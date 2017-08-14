@@ -67,6 +67,20 @@ $(() => {
     });
 });
 ```
+You can also update the file properties of a newly uploaded file using code similar to the below snippet:
+
+```TypeScript
+web.getFolderByServerRelativeUrl("/sites/dev/Shared%20Documents/test/").files.add(file.name, file, true).then(f => {
+    
+    f.file.getItem().then(item => {
+
+        item.update({
+            Title: "A Title",
+            OtherField: "My Other Value"
+        });
+    });
+});
+```
 
 ## Update File Content
 
