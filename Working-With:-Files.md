@@ -67,7 +67,7 @@ $(() => {
     });
 });
 ```
-### Setting associate item values
+### Setting Associated Item Values
 You can also update the file properties of a newly uploaded file using code similar to the below snippet:
 
 ```TypeScript
