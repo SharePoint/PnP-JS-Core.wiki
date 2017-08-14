@@ -1,5 +1,43 @@
 Webs are one of the fundamental entry points when working with SharePoint. Webs serve as a container for lists, features, sub-webs, and all of the entity types.
 
+## Add a Web
+
+Using the library you can add a web to another web's collection of subwebs. The basic usage requires only a title and url. This will result in a team site with all of the default settings.
+
+```TypeScript
+import pnp, { WebAddResult } from "sp-pnp-js";
+
+pnp.sp.web.webs.add("title", "subweb1").then((w: WebAddResult) => {
+
+    // show the response from the server when adding the web
+    console.log(w.data);
+
+    w.web.select("Title").get().then(w => {
+
+        // show our title
+        console.log(w.Title);
+    });
+});
+```
+You can also provide other settings such as description, template, language, and inherit permissions.
+
+```TypeScript
+import pnp, { WebAddResult } from "sp-pnp-js";
+
+// create a German language wiki site with title, url, description, which inherits permissions
+pnp.sp.web.webs.add("wiki", "subweb2", "a wiki web", "WIKI#0", 1031, true).then((w: WebAddResult) => {
+
+    // show the response from the server when adding the web
+    console.log(w.data);
+
+    w.web.select("Title").get().then(w => {
+
+        // show our title
+        console.log(w.Title);
+    });
+});
+```
+
 ## Get A Web's properties
 
 ```TypeScript
