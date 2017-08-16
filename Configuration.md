@@ -33,7 +33,9 @@ You can also set the cache settings globally that will be applied to all request
 pnp.setup({
     defaultCachingStore: "session", // or "local"
     defaultCachingTimeoutSeconds: 30,
-    globalCacheDisable: false // or true to disable caching in case of debugging/testing
+    globalCacheDisable: false, // or true to disable caching in case of debugging/testing
+    enableCacheExpiration: true, // added in 2.0.8
+    cacheExpirationIntervalMilliseconds: 1000, // added in 2.0.8
 });
 ```
 
@@ -123,6 +125,16 @@ export interface LibraryConfiguration {
      * Defines the default timeout in seconds used by the usingCaching method, default 30
      */
     defaultCachingTimeoutSeconds?: number;
+
+    /**
+     * If true a timeout expired items will be removed from the cache in intervals determined by cacheTimeoutInterval
+     */
+    enableCacheExpiration?: boolean;
+
+    /**
+     * Determines the interval in milliseconds at which the cache is checked to see if items have expired (min: 100)
+     */
+    cacheExpirationIntervalMilliseconds?: number;
 
     /**
      * Defines a factory method used to create fetch clients
