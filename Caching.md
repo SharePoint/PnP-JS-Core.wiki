@@ -30,6 +30,41 @@ pnp.sp.web.lists.getByTitle("Tasks").items.top(5).orderBy("Modified").usingCachi
 });
 ```
 
+### Cache Expiration
+
+_Added in 2.0.8_
+
+The ability remove of expired items based on a configured timeout can help if the cache is filling up. This can be accomplished in two ways. The first is to explicitly call the new deleteExpired method on the cache you wish to clear. A suggested usage is to work this into your page init code as clearing expired items once per page load is likely sufficient.
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+// session storage
+pnp.storage.session.deleteExpired();
+
+// local storage
+pnp.storage.local.deleteExpired();
+
+// this returns a promise, so you can perform some activity after the expired items are removed:
+pnp.storage.local.deleteExpired().then(_ => {
+    // init my application?
+});
+```
+
+The second method is to enable automated cache expiration through global config. Setting the enableCacheExpiration property to true will enable the timer. Optionally you can set the interval at which the cache is checked via the cacheExpirationIntervalMilliseconds property, by default 750 milliseconds is used. We enforce a minimum of 300 milliseconds as this functionality is enabled via setTimeout and there is little value in having an excessive number of cache checks. This method is more appropriate for a single page application where the page is infrequently reloaded and many cached operations are performed. There is no advantage to enabling cache expiration unless you are experiencing cache storage space pressure in a long running page - and you may see a performance hit due to the use of setTimeout. 
+
+```TypeScript
+pnp.setup({
+    enableCacheExpiration: true,
+    cacheExpirationIntervalMilliseconds: 1000, // optional
+});
+```
+
+
+
+
+
+
 ## Per Call Configuration
 
 If you prefer more verbose code or have a need to manage the cache settings on a per request basis you can include individual caching settings for each request. These settings are passed to the usingCaching method call and are defined in the following interface. If you want to use the per-request options you must include the key.
