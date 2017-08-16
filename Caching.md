@@ -47,7 +47,7 @@ pnp.storage.local.deleteExpired();
 
 // this returns a promise, so you can perform some activity after the expired items are removed:
 pnp.storage.local.deleteExpired().then(_ => {
-    // init my application?
+    // init my application
 });
 ```
 
@@ -59,11 +59,6 @@ pnp.setup({
     cacheExpirationIntervalMilliseconds: 1000, // optional
 });
 ```
-
-
-
-
-
 
 ## Per Call Configuration
 
