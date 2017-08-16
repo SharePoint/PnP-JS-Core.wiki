@@ -34,7 +34,7 @@ pnp.sp.web.lists.getByTitle("Tasks").items.top(5).orderBy("Modified").usingCachi
 
 _Added in 2.0.8_
 
-The ability remove of expired items based on a configured timeout can help if the cache is filling up. This can be accomplished in two ways. The first is to explicitly call the new deleteExpired method on the cache you wish to clear. A suggested usage is to work this into your page init code as clearing expired items once per page load is likely sufficient.
+The ability remove of expired items based on a configured timeout can help if the cache is filling up. This can be accomplished in two ways. The first is to explicitly call the new deleteExpired method on the cache you wish to clear. A suggested usage is to add this into your page init code as clearing expired items once per page load is likely sufficient.
 
 ```TypeScript
 import pnp from "sp-pnp-js";
