@@ -1,3 +1,13 @@
+## 2.0.8 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/08/16/pnp-jscore-2-0-8-sp-pnp-js2-0-8/)
+
+* Adding File and Files to the global exports
+* Added ability to remove expired items from cache
+* New documentation for adding webs
+* Fix to handle 200 response with empty or whitespace only body
+* Fixed Incorrect behaviour when using configure with getParent on Queryable
+* Implemented suggested change in getPage
+* Updated package.json to latest of all dependencies
+
 ## 2.0.7 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/07/11/pnp-jscore-2-0-7-sp-pnp-js2-0-7/)
 
 * Added configure method for per-request settings
