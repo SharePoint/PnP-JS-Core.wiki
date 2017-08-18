@@ -41,6 +41,37 @@ pnp.sp.web.lists.getByTitle("LookupList").items.getById(1).select("Title", "Look
     console.log(item);
 });
 ```
+### Retrieving PublishingPageImage
+
+The PublishingPageImage and some other publishing related fields aren't stored in normal fields, rather in the MetaInfo field. To get these values you need to use the technique shown below, and originally outlined in [this thread](https://github.com/SharePoint/PnP-JS-Core/issues/178). Note that a lot of information can be stored in this field so will pull back potentially a significant amount of data, so limit the rows as possible to aid performance.
+
+```TypeScript
+import { Web } from "sp-pnp-js";
+
+const w = new Web("https://{publishing site url}");
+
+w.lists.getByTitle("Pages").items
+    .select("Title", "FileRef", "FieldValuesAsText/MetaInfo")
+    .expand("FieldValuesAsText")
+    .get().then(r => {
+
+        // look through the returned items.
+        for (var i = 0; i < r.length; i++) {
+
+            // the title field value
+            console.log(r[i].Title);
+
+            // find the value in the MetaInfo string using regex
+            const matches = /PublishingPageImage:SW\|(.*?)\r\n/ig.exec(r[i].FieldValuesAsText.MetaInfo);
+            if (matches !== null && matches.length > 1) {
+
+                // this wil be the value of the PublishingPageImage field
+                console.log(matches[1]);
+            }
+        }
+    }).catch(e => { console.error(e); });
+```
+
 ## Add Items
 
 There are several ways to add items to a list. The simplest just uses the _add_ method of the items collection passing in the properties as a plain object.
