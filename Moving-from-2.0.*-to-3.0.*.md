@@ -127,8 +127,8 @@ import { Web } from "sp-pnp-js";
 There are currently 5 export namespaces "sp", "graph", "core", "odata", and "net"
 
 ```TypeScript
-import { Web } from "sp-pnp-js/exports/sp";
-import { Util } from "sp-pnp-js/exports/core";
+import { Web } from "sp-pnp-js/sp";
+import { Util } from "sp-pnp-js/core";
 ```
 
 ### Queryable Generification
