@@ -6,6 +6,19 @@ The transition from 2 -> 3 versions of the library is disruptive, but we have ma
 
 This section outlines those changes that will break your code if you are using particular classes or patterns. Please review each change to see if it applies to you.
 
+### Package Name Changed
+We have changed the package name to include a namespace and simplify things. This also helps to avoid the potential for [attacks based on typos](http://blog.npmjs.org/post/163723642530/crossenv-malware-on-the-npm-registry) in the name such as leaving out the "-" chars.
+
+```
+install @pnp/js@3.0.0-beta.0 --save
+```
+
+Once released the install will be:
+
+```
+install @pnp/js --save
+```
+
 ### Configuration Interface Update
 
 We have updated the configuration interface to split the SharePoint and MS Graph configurations. This is to make it clear what settings you are applying and take the area specific settings out of the global namespace. The properties on the internal RuntimeConfig class were renamed as appropriate.
@@ -127,8 +140,8 @@ import { Web } from "sp-pnp-js";
 There are currently 5 export namespaces "sp", "graph", "core", "odata", and "net"
 
 ```TypeScript
-import { Web } from "sp-pnp-js/sp";
-import { Util } from "sp-pnp-js/core";
+import { Web } from "@pnp/js/sp";
+import { Util } from "@pnp/js/core";
 ```
 
 ### Queryable Generification
