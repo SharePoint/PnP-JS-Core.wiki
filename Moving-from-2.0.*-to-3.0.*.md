@@ -6,19 +6,6 @@ The transition from 2 -> 3 versions of the library is disruptive, but we have ma
 
 This section outlines those changes that will break your code if you are using particular classes or patterns. Please review each change to see if it applies to you.
 
-### Package Name Changed
-We have changed the package name to include a namespace and simplify things. This also helps to avoid the potential for [attacks based on typos](http://blog.npmjs.org/post/163723642530/crossenv-malware-on-the-npm-registry) in the name such as leaving out the "-" chars.
-
-```
-install @pnp/js@3.0.0-beta.0 --save
-```
-
-Once released the install will be:
-
-```
-install @pnp/js --save
-```
-
 ### Configuration Interface Update
 
 We have updated the configuration interface to split the SharePoint and MS Graph configurations. This is to make it clear what settings you are applying and take the area specific settings out of the global namespace. The properties on the internal RuntimeConfig class were renamed as appropriate.
@@ -137,11 +124,11 @@ import { Web } from "sp-pnp-js";
 
 **New**
 
-There are currently 5 export namespaces "sp", "graph", "core", "odata", and "net"
+There are now 5 export namespaces "sp", "graph", "core", "odata", and "net"
 
 ```TypeScript
-import { Web } from "@pnp/js/sp";
-import { Util } from "@pnp/js/core";
+import { Web } from "sp-pnp-js/sp";
+import { Util } from "sp-pnp-js/core";
 ```
 
 ### Queryable Generification
@@ -170,4 +157,4 @@ The internally used clone method was updated to include the batch by default. Sa
 
 ### Locked package.json versions
 
-The "^" was removed from all versions in package.json. This will avoid the cases where minor updates to dependencies resulted in breaking changes for folks. The dependencies will be updated with each release to the latest available at that time. This allows proper testing of new versions and removes the element of surprise.
+The "^" was removed from all versions in package.json. This will avoid the cases where minor updates to dependencies resulted in breaking changes. The dependencies will be updated with each release to the latest available at that time. This allows proper testing of new versions and removes the element of surprise.
