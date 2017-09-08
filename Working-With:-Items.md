@@ -16,7 +16,7 @@ pnp.sp.web.lists.getByTitle("My List").items.get().then((items: any[]) => {
 // get a specific item by id
 pnp.sp.web.lists.getByTitle("My List").items.getById(1).get().then((item: any) => {
 
-    console.log(items);
+    console.log(item);
 });
 
 // use odata operators for more efficient queries
