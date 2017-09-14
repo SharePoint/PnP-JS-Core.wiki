@@ -9,19 +9,16 @@ import pnp from "sp-pnp-js";
 
 // get all the items from a list
 pnp.sp.web.lists.getByTitle("My List").items.get().then((items: any[]) => {
-
     console.log(items);
 });
 
 // get a specific item by id
 pnp.sp.web.lists.getByTitle("My List").items.getById(1).get().then((item: any) => {
-
     console.log(item);
 });
 
 // use odata operators for more efficient queries
 pnp.sp.web.lists.getByTitle("My List").items.select("Title", "Description").top(5).orderBy("Modified", true).get().then((items: any[]) => {
-
     console.log(items);
 });
 ```
@@ -32,15 +29,14 @@ When working with lookup fields you need to use the expand operator along with s
 
 ```TypeScript
 pnp.sp.web.lists.getByTitle("LookupList").items.select("Title", "Lookup/Title", "Lookup/ID").expand("Lookup").get().then((items: any[]) => {
-
     console.log(items);
 });
 
 pnp.sp.web.lists.getByTitle("LookupList").items.getById(1).select("Title", "Lookup/Title", "Lookup/ID").expand("Lookup").get().then((item: any) => {
-
     console.log(item);
 });
 ```
+
 ### Retrieving PublishingPageImage
 
 The PublishingPageImage and some other publishing related fields aren't stored in normal fields, rather in the MetaInfo field. To get these values you need to use the technique shown below, and originally outlined in [this thread](https://github.com/SharePoint/PnP-JS-Core/issues/178). Note that a lot of information can be stored in this field so will pull back potentially a significant amount of data, so limit the rows as possible to aid performance.
@@ -84,7 +80,6 @@ pnp.sp.web.lists.getByTitle("My List").items.add({
     Title: "Title",
     Description: "Description"
 }).then((iar: ItemAddResult) => {
-
     console.log(iar);
 });
 ```
@@ -108,7 +103,9 @@ Next you need to remember there are two types of user fields, those that take a 
 pnp.sp.web.lists.getByTitle("PeopleFields").items.add({
     Title: Util.getGUID(),
     User1Id: 9, // allows a single user
-    User2Id: { results: [16] }, // allows multiple users
+    User2Id: { 
+        results: [ 16, 45 ] // allows multiple users
+    }
 }).then(i => {
     console.log(i);
 });
@@ -126,15 +123,11 @@ list.getListItemEntityTypeFullName().then(entityTypeFullName => {
     let batch = pnp.sp.web.createBatch();
 
     list.items.inBatch(batch).add({ Title: "Batch 6" }, entityTypeFullName).then(b => {
-
         console.log(b);
-
     });
 
     list.items.inBatch(batch).add({ Title: "Batch 7" }, entityTypeFullName).then(b => {
-
         console.log(b);
-
     });
 
     batch.execute().then(d => console.log("Done"));
@@ -171,7 +164,6 @@ pnp.sp.web.lists.getByTitle("MyList").items.top(1).filter("Title eq 'A Title'").
         pnp.sp.web.lists.getByTitle("MyList").items.getById(items[0].Id).update({
             Title: "Updated Title",
         }).then(result => {
-
             // here you will have updated the item
             console.log(JSON.stringify(result));
         });
@@ -190,3 +182,28 @@ let list = pnp.sp.web.lists.getByTitle("MyList");
 
 list.items.getById(1).delete().then(_ => {});
 ```
+
+## Resolving field names
+
+It's a very common mistake trying wrong field names in the requests.
+Field's `EntityPropertyName` value should be used.
+
+```TypeScript
+pnp.sp.web.lists
+  .getByTitle('[Lists_Title]')
+  .fields
+  .select('Title, EntityPropertyName')
+  .filter(`Hidden eq false and Title eq '[Field's_Dysplay_Name]'`)
+  .get()
+  .then(response => {
+    console.log(response.map(field => {
+      return {
+        Title: field.Title,
+	EntityPropertyName: field.EntityPropertyName
+      };
+    }));
+  })
+  .catch(console.log);
+```
+
+Lookup fields' names should be ended with additional `Id` suffix. E.g. for `Editor` EntityPropertyName `EditorId` should be used. 
