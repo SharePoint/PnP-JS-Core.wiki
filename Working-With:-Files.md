@@ -30,7 +30,7 @@ import { ConsoleListener, Web, Logger, LogLevel, ODataRaw } from "sp-pnp-js";
 import { auth } from "./auth";
 let $ = require("jquery");
 
-let siteUrl = "https://318studios.sharepoint.com/sites/dev";
+let siteUrl = "https://mytenant.sharepoint.com/sites/dev";
 
 // comment this out for non-node execution
 // auth(siteUrl);
