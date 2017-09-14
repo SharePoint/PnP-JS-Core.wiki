@@ -188,6 +188,8 @@ list.items.getById(1).delete().then(_ => {});
 It's a very common mistake trying wrong field names in the requests.
 Field's `EntityPropertyName` value should be used.
 
+The easiest way to get know EntityPropertyName is to use the following snippet:
+
 ```TypeScript
 pnp.sp.web.lists
   .getByTitle('[Lists_Title]')
