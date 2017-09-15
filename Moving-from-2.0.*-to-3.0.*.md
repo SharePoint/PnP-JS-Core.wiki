@@ -1,5 +1,3 @@
-## This article discusses a beta version. Parts of this may change BEFORE the 3.0.0 release. It is not recommended to upgrade your production projects to 3.0.0 until the release.
-
 The transition from 2 -> 3 versions of the library is disruptive, but we have made these changes with an eye to reducing future pain as we expand. This article outlines all of the changes that are externally visible and maps the previous to new way of doing things to try and make transitioning easier. We recognize updates like this create work on your end - but there is no immediate need to upgrade unless you need MS Graph support or are blocked by a bug fix contained in a 3.0.* version. We will also be updating the other main articles after the release to match these changes. As always feedback is welcome and appreciated.
 
 ## Breaking Changes
