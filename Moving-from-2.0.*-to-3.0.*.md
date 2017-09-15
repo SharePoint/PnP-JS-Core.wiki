@@ -112,7 +112,7 @@ The following classes and functions were renamed as they are SharePoint specific
 * getEntityUrl => spGetEntityUrl
 
 ### Exports refactoring
-Taking a look at our exports we had filled the global pnp space with many types. This would eventually cause overlap as we add Graph support and potentially other endpoints. We have moved the exports to a sub-path with specific namespaces. Note in the Beta.0 release this removes all exports from the global space meaning they are NOT available to code running in script tags. We are looking at options to address this for the final release. This is a disruptive change and we welcome feedback.
+Taking a look at our exports we had filled the global pnp space with many types. This would eventually cause overlap as we add Graph support and potentially other endpoints. We have moved the exports to a sub-path with specific namespaces.
 
 **Old**
 
