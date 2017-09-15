@@ -170,6 +170,31 @@ pnp.sp.web.lists.getByTitle("MyList").items.top(1).filter("Title eq 'A Title'").
     }
 });
 ```
+### Update Multiple Items
+
+This approach avoids multiple calls for the same list's entity type name.
+
+```TypeScript
+import pnp from "sp-pnp-js";
+
+let list = pnp.sp.web.lists.getByTitle("rapidupdate");
+
+list.getListItemEntityTypeFullName().then(entityTypeFullName => {
+
+    let batch = pnp.sp.web.createBatch();
+
+    // note requirement of "*" eTag param - or use a specific eTag value as needed
+    list.items.inBatch(batch).update({ Title: "Batch 6" }, "*", entityTypeFullName).then(b => {
+        console.log(b);
+    });
+
+    list.items.inBatch(batch).update({ Title: "Batch 7" }, "*", entityTypeFullName).then(b => {
+        console.log(b);
+    });
+
+    batch.execute().then(d => console.log("Done"));
+});
+```
 
 ## Delete
 
