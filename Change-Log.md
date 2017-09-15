@@ -1,3 +1,13 @@
+## 3.0.0 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/09/15/pnp-jscore-3-0-0-sp-pnp-js3-0-0/)
+
+* Graph Support! - Currently with some limitations. Docs and examples coming. Official MS Graph docs
+* Support for the RenderListDataAsStream method
+* Performance improvement for updating list items
+* Added section on updating file properties after upload
+* Guide for moving from 2 .0.* to 3.0.*
+* Chaining .getByLoginName(login).groups loses LoginName parameter
+* Files API does not work from within add-in webs
+
 ## 2.0.8 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/08/16/pnp-jscore-2-0-8-sp-pnp-js2-0-8/)
 
 * Adding File and Files to the global exports
