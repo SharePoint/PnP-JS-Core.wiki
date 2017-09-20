@@ -1,3 +1,8 @@
+# 3.0.1
+
+* Moved exports back to package root
+* Added missing dependency for graph types
+
 ## 3.0.0 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/09/15/pnp-jscore-3-0-0-sp-pnp-js3-0-0/)
 
 * Graph Support! - Currently with some limitations. Docs and examples coming. Official MS Graph docs
