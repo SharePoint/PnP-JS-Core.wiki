@@ -111,24 +111,6 @@ The following classes and functions were renamed as they are SharePoint specific
 * extractODataId => spExtractODataId
 * getEntityUrl => spGetEntityUrl
 
-### Exports refactoring
-Taking a look at our exports we had filled the global pnp space with many types. This would eventually cause overlap as we add Graph support and potentially other endpoints. We have moved the exports to a sub-path with specific namespaces.
-
-**Old**
-
-```TypeScript
-import { Web } from "sp-pnp-js";
-```
-
-**New**
-
-There are now 5 export namespaces "sp", "graph", "core", "odata", and "net"
-
-```TypeScript
-import { Web } from "sp-pnp-js/sp";
-import { Util } from "sp-pnp-js/core";
-```
-
 ### Queryable Generification
 To support the graph work we have consolidated to a shared Queryable base class. This necessitated a rename of the existing Queryable to SharePointQueryable.
 
