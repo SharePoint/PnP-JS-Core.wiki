@@ -11,7 +11,19 @@ pnp.setup({
     }
 });
 ```
+### Using Version 3.0.*
+Starting with Version 3.0.* you will need to set up the library in the following way:
 
+```TypeScript
+pnp.setup({
+    sp: {
+        headers: {
+            "Accept": "application/json; odata=verbose"
+        }
+    }
+});
+```
+For further details check out [Moving from 2.0.* to 3.0.*](https://github.com/SharePoint/PnP-JS-Core/wiki/Moving-from-2.0.*-to-3.0.*)
 ## Custom Headers
 
 Similarly you can set any other headers globally that will be set with all requests. This can be helpful for authentication scenarios or custom security filtering in your farm.
