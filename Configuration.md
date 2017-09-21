@@ -30,9 +30,17 @@ Similarly you can set any other headers globally that will be set with all reque
 
 ```TypeScript
 pnp.setup({
-    headers: {
-        "X-Custom": "My Custom Header Value",
-        "X-Custom2": "My Custom2 Header Value",
+    sp: {
+        headers: {
+            "X-Custom": "My Custom Header Value",
+            "X-Custom2": "My Custom2 Header Value",
+        }
+    },
+    graph: {
+        headers: {
+            "X-Custom": "My Custom Header Value",
+            "X-Custom2": "My Custom2 Header Value",
+        }
     }
 });
 ```
