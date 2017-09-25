@@ -124,7 +124,7 @@ To support the graph work we have consolidated to a shared Queryable base class.
 This release adds initial support for calling MS Graph through the SPFx GraphHttpClient. You can access the methods from the "graph" property from the root. This will currently only work within SPFx and [you must provide the current SPFx context](https://github.com/SharePoint/PnP-JS-Core/wiki/Using-sp-pnp-js-in-SharePoint-Framework#establish-context).
 
 ```TypeScript
-pnp.graph.groups.get().then({ 
+pnp.graph.v1.groups.get().then({ 
   //...
 });
 ```
