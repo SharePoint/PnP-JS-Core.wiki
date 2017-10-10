@@ -71,8 +71,10 @@ When operating directly from Node you will need to setup the node fetch client.
 import { setup, Web, NodeFetchClient } from "sp-pnp-js";
 
 setup({
-    fetchClientFactory: () => {
-        return new NodeFetchClient("{site url}", "{client id}", "{client secret}");
+    sp: {
+        fetchClientFactory: () => {
+            return new NodeFetchClient("{site url}", "{client id}", "{client secret}");
+        }
     }
 });
 
