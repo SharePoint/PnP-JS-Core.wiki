@@ -241,7 +241,7 @@ pnp.sp.web.lists
   .getByTitle('[Lists_Title]')
   .fields
   .select('Title, EntityPropertyName')
-  .filter(`Hidden eq false and Title eq '[Field's_Dysplay_Name]'`)
+  .filter(`Hidden eq false and Title eq '[Field's_Display_Name]'`)
   .get()
   .then(response => {
     console.log(response.map(field => {
