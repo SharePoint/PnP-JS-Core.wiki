@@ -205,11 +205,11 @@ list.getListItemEntityTypeFullName().then(entityTypeFullName => {
     let batch = pnp.sp.web.createBatch();
 
     // note requirement of "*" eTag param - or use a specific eTag value as needed
-    list.items.inBatch(batch).update({ Title: "Batch 6" }, "*", entityTypeFullName).then(b => {
+    list.items.getById(1).inBatch(batch).update({ Title: "Batch 6" }, "*", entityTypeFullName).then(b => {
         console.log(b);
     });
 
-    list.items.inBatch(batch).update({ Title: "Batch 7" }, "*", entityTypeFullName).then(b => {
+    list.items.getById(2).inBatch(batch).update({ Title: "Batch 7" }, "*", entityTypeFullName).then(b => {
         console.log(b);
     });
 
