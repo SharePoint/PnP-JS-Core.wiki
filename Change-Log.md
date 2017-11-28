@@ -1,4 +1,4 @@
-## 3.0.2 - [blog post]()
+## 3.0.2 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/11/28/pnp-jscore-3-0-2-sp-pnp-js3-0-2/)
 
 * Support for SharePoint ALM apis
 * Add support to delete multiple attachments
