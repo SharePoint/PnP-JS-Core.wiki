@@ -22,6 +22,7 @@ This page serves as the index to the developer guides currently available. We ar
 ### Guides
 
 * [Alias Parameters](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Aliased-Parameters)
+* [ALM api](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-ALM-API)
 * [Attachments](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Attachments)
 * [Features](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Features)
 * [Fields](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Fields)
