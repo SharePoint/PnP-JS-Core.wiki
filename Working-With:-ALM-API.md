@@ -62,7 +62,7 @@ catalog.select("Title", "Deployed").get().then(console.log);
 This action must be performed in the context of the tenant app catalog
 
 ```TypeScript
-// this represents the file bytes of the blob
+// this represents the file bytes of the app package file
 const blob = new Blob();
 
 // there is an optional third argument to control overwriting existing files
