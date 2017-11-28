@@ -66,6 +66,18 @@ list.items.getById(2).attachmentFiles.addMultiple(fileInfos).then(r => {
 });
 ```
 
+## Delete Multiple
+
+[Added in 3.0.2]
+
+```TypeScript
+const list = pnp.sp.web.lists.getByTitle("MyList");
+
+list.items.getById(2).attachmentFiles.deleteMultiple("1.txt","2.txt").then(r => {
+    console.log(r);
+});
+```
+
 ## Read Attachment Content
 
 You can read the content of an attachment as a string, Blob, ArrayBuffer, or json using the methods supplied.
