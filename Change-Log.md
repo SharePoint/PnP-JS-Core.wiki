@@ -1,4 +1,14 @@
-## 3.0.1
+## 3.0.2 - [blog post]()
+
+* Support for SharePoint ALM apis
+* Add support to delete multiple attachments
+* Add support for GetStorageEntity endpoint
+* Adds capability of getting external lists items by "getItemByStringId"
+* Add support for SiteUserInfoList endpoint
+* Fixed an issue with getAs and caching not rehydrating objects from cache
+* Cleaned up utilities class to use shared clone method
+
+## 3.0.1 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/09/20/pnp-jscore-3-0-1-sp-pnp-js3-0-1/)
 
 * Moved exports back to package root
 * Added missing dependency for graph types
