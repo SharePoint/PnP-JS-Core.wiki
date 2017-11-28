@@ -1,4 +1,4 @@
-# 3.0.1
+## 3.0.1
 
 * Moved exports back to package root
 * Added missing dependency for graph types
