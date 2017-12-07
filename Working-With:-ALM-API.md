@@ -1,4 +1,4 @@
-The new ALM api allows you to manage app installations both in the tenant app catalog and individual site app catalogs. Some of the methods are still in beta and as such may change in the future. This article outlines how to call this api using sp-pnp-js. Remember all these actions are bound by permissions to it is likely most users will not have the rights to perform these ALM actions.
+The new ALM api allows you to manage app installations both in the tenant app catalog and individual site app catalogs. Some of the methods are still in beta and as such may change in the future. This article outlines how to call this api using sp-pnp-js. Remember all these actions are bound by permissions so it is likely most users will not have the rights to perform these ALM actions.
 
 Unless otherwise noted this functionality was introduced in version 3.0.2 of the library.
 
