@@ -23,6 +23,23 @@ pnp.sp.web.lists.getByTitle("My List").items.select("Title", "Description").top(
 });
 ```
 
+### Paged Get
+
+To assist with paging list items whose skip value relates to the item id and not the number of items to skip you can use the getPaged method. This method will return a paged items collection that helps you move through the collection.
+
+```TypeScript
+pnp.sp.web.lists.getByTitle("BigList").items.select("Title").top(10).getPaged().then(p => {
+
+    console.log(JSON.stringify(p.results, null, 4));
+
+    if (p.hasNext) {
+        p.getNext().then(p2 => {
+            console.log(JSON.stringify(p2.results, null, 4));
+        });
+    }
+});
+```
+
 ### Retrieving Lookup Fields
 
 When working with lookup fields you need to use the expand operator along with select to get the related fields from the lookup column. This works for both the items collection and item instances.
