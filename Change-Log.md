@@ -1,3 +1,10 @@
+## 3.0.3 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/12/18/pnp-jscore-3-0-3-sp-pnp-js3-0-3/)
+
+* Add ability to get list item version information
+* Adds support for web/EffectiveBasePermissions endpoint implementation
+* Adds support for regional settings
+* Fixes typing issue for getPropertiesFor [PR] [Issue]
+
 ## 3.0.2 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/11/28/pnp-jscore-3-0-2-sp-pnp-js3-0-2/)
 
 * Support for SharePoint ALM apis
