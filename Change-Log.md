@@ -3,7 +3,7 @@
 * Add ability to get list item version information
 * Adds support for web/EffectiveBasePermissions endpoint implementation
 * Adds support for regional settings
-* Fixes typing issue for getPropertiesFor [PR] [Issue]
+* Fixes typing issue for getPropertiesFor
 
 ## 3.0.2 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/11/28/pnp-jscore-3-0-2-sp-pnp-js3-0-2/)
 
