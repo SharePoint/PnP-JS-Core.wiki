@@ -33,6 +33,7 @@ pnp.sp.web.lists.getByTitle("Documents").views.add("My New View").then(v => {
 pnp.sp.web.lists.getByTitle("Documents").views.add("My New View 2", false, {
 
     RowLimit: 10,
+    DefaultView: true,
     ViewQuery: "<OrderBy><FieldRef Name='Modified' Ascending='False' /></OrderBy>",
 }).then((v: ViewAddResult) => {
 
