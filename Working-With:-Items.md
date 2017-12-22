@@ -85,6 +85,38 @@ w.lists.getByTitle("Pages").items
     }).catch(e => { console.error(e); });
 ```
 
+### Paging with getItemsByCAMLQuery
+
+When building queries with CAML you will need to manage paging on your own. This can be done via the ListItemCollectionPosition property of the query as shown below.
+
+```TypeScript
+const xml = "<View><ViewFields><FieldRef Name='ID' /><FieldRef Name='Title' /></ViewFields><Query><OrderBy><FieldRef Name='Title' /></OrderBy></Query><RowLimit>2</RowLimit></View>";
+
+const q: CamlQuery = {
+    ViewXml: xml,
+};
+
+pnp.sp.web.lists.getByTitle("SPPnPJSExampleList").getItemsByCAMLQuery(q).then((r: any[]) => {
+
+    console.log(JSON.stringify(r, null, 4));
+    const last = r[r.length - 1];
+
+    // build a query to get the next page
+    const q2: CamlQuery = {
+        ListItemCollectionPosition: { PagingInfo: `Paged=TRUE&p_ID=${last.ID}&p_Title=${last.Title}` },
+        ViewXml: xml,
+    };
+
+    // run the next page query
+    pnp.sp.web.lists.getByTitle("SPPnPJSExampleList").getItemsByCAMLQuery(q2).then((r2: any[]) => {
+
+        console.log(JSON.stringify(r2, null, 4));
+        process.exit(0);
+    });
+
+}).catch(console.error);
+```
+
 ## Add Items
 
 There are several ways to add items to a list. The simplest just uses the _add_ method of the items collection passing in the properties as a plain object.
