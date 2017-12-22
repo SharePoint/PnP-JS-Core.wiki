@@ -28,6 +28,7 @@ This page serves as the index to the developer guides currently available. We ar
 * [Fields](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Fields)
 * [Files](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Files)
 * [List Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Items)
+* [Navigation Service](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Navigation-Service)
 * [Permissions](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Permissions)
 * [Related Items](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Related-Items)
 * [Search](https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Search)
