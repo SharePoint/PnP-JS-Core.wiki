@@ -28,6 +28,34 @@ pnp.sp.search(<SearchQuery>{
 });
 ```
 
+## Searching for Office 365 groups
+
+To ensure you are searching all groups in Office 365 please see the example below, which includes the "EnableDynamicGroups" property.
+
+```TypeScript
+import pnp, { SearchQueryBuilder, SearchResults, SearchQuery } from "sp-pnp-js";
+
+const _searchQuerySettings: SearchQuery = {
+    TrimDuplicates: false,
+    RowLimit: 500,
+    SelectProperties: ["Title", "SPWebUrl", "projectID"],
+    Properties: [{
+      Name: "EnableDynamicGroups",
+      Value: {
+        BoolVal: true,
+        QueryPropertyValueTypeIndex: 3
+      }
+    }]
+}
+
+let q = SearchQueryBuilder.create("ContentType:ProsjektInformasjon", _searchQuerySettings).rowLimit(500);
+
+pnp.sp.search(q).then(res => { 
+	console.log(res.PrimarySearchResults.length);
+	console.dir(res.PrimarySearchResults)
+});
+```
+
 ## Paging with SearchResults.getPage
 
 _Added in 2.0.5_
@@ -124,6 +152,7 @@ pnp.sp.searchSuggest(<SearchSuggestQuery>{
     console.log(r);
 });
 ```
+
 
 
 
