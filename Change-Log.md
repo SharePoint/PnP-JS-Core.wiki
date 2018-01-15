@@ -2,7 +2,7 @@
 
 * Adds support for navigation service
 * Adds allproperties shortcut to Web object
-* Adds Refines collection to ResultTable interface
+* Adds Refiners collection to ResultTable interface
 * Adds support to send attachment files to recycle bin
 * Makes public a static method to parse batch responses
 * Fixes an issue with RenderListData in verbose mode
