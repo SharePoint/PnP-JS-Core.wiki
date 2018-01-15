@@ -1,3 +1,14 @@
+## 3.0.4 - [blog post]( http://blogs.msdn.microsoft.com/patrickrodgers/2018/01/15/pnp-jscore-3-0-4-sp-pnp-js3-0-4/ )
+
+* Adds support for navigation service
+* Adds allproperties shortcut to Web object
+* Adds Refines collection to ResultTable interface
+* Adds support to send attachment files to recycle bin
+* Makes public a static method to parse batch responses
+* Fixes an issue with RenderListData in verbose mode
+* Fix for a change in BasePermissions to have string properties
+* Remove NavigationNode update method as it does nothing on server
+
 ## 3.0.3 - [blog post](https://blogs.msdn.microsoft.com/patrickrodgers/2017/12/18/pnp-jscore-3-0-3-sp-pnp-js3-0-3/)
 
 * Add ability to get list item version information
