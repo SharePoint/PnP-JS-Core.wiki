@@ -1,4 +1,4 @@
-The global navigation service located at "_api/navigation" provides access to the SiteMapProvider instances available in a given site collection.
+The global navigation service located at "_api/navigation" provides access to the SiteMapProvider instances available in a given site collection. This functionality was added in 3.0.4.
 
 ## getMenuState
 
