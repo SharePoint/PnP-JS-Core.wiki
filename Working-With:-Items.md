@@ -56,7 +56,7 @@ pnp.sp.web.lists.getByTitle("LookupList").items.getById(1).select("Title", "Look
 
 ### Retrieving PublishingPageImage
 
-The PublishingPageImage and some other publishing-related fields aren't stored in normal fields, rather in the MetaInfo field. To get these values you need to use the technique shown below, and originally outlined in [this thread](https://github.com/SharePoint/PnP-JS-Core/issues/178). Note that a lot of information can be stored in this field so will pull back potentially a significant amount of data, so limit the rows as possible to aid performance.
+The PublishingPageImage and some other publishing-related fields aren't stored in normal fields, rather in the MetaInfo field. To get these values you need to use the technique shown below, and originally outlined in [this thread](https://github.com/SharePoint/PnP-JS-Core/issues/178). Note that a lot of information can be stored in this field so will pull back potentially a significant amount of data, so limit the rows as possible to aid performance. This technique also works only within a Pages library on publishing sites.
 
 ```TypeScript
 import { Web } from "sp-pnp-js";
@@ -83,6 +83,79 @@ w.lists.getByTitle("Pages").items
             }
         }
     }).catch(e => { console.error(e); });
+```
+
+If you need to retrieve a PublishingRollupImage from a non-pages list you will need to make two calls. They first to get all the items and the second to load the FieldValuesAsHtml value for each item. This is expensive so should be avoided if possible. The below serves as an example you can use as a starting point for loading this value in non-pages lists.
+
+```TypeScript
+import {
+    Web,
+    Item,
+    Util,
+} from "sp-pnp-js";
+
+async function Example() {
+
+    const web = new Web("https://{tenant}.sharepoint.com/sites/dev");
+
+    try {
+
+        const items = await GetItemsWithPublishingRollupImage(web, "Issue694", ["Id", "Title", "FileRef"]);
+
+        console.log(`here are the items: ${JSON.stringify(items, null, 4)}`);
+
+    } catch (e) {
+
+        console.error(e);
+    }
+}
+
+function GetItemsWithPublishingRollupImage(web: Web, listTitle: string, selects: string[]) {
+
+    return new Promise((resolve, reject) => {
+
+        // this array will be all the results once we are done
+        const itemsCollector = [];
+
+        // build some query pieces to use
+        const items = web.lists.getByTitle(listTitle).items;
+        const query = items.select.apply(items, selects);
+
+        // get the initial list of items
+        query.get().then((results) => {
+
+            // we will use a batch to save as much as possible on traffic
+            const batch = web.createBatch();
+
+            // now we need to add all the requests to the batch
+            // for each item we need to then make a seperate call to get the FieldValuesAsHtml
+            for (let i = 0; i < results.length; i++) {
+
+                // use the Item class to build our request for each item, appending FieldValuesAsHtml to url
+                const htmlValues = new Item(items.getById(results[i].Id), "FieldValuesAsHtml");
+
+                htmlValues.select("PublishingRollupImage").inBatch(batch).get().then(htmlValue => {
+
+                    // extend our item and push into the result set
+                    itemsCollector.push(Util.extend(results[i], {
+                        PublishingRollupImage: htmlValue.PublishingRollupImage,
+                    }));
+                });
+            }
+
+            // execute the batch
+            batch.execute().then(_ => {
+
+                // use the behavior that all contained promises resolve first to ensure itemsCollector is populated
+                resolve(itemsCollector);
+            });
+
+        }).catch(e => {
+
+            reject(e);
+        });
+    });
+}
 ```
 
 ### Paging with getItemsByCAMLQuery
