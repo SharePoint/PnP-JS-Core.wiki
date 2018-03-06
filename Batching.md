@@ -93,7 +93,7 @@ One can't wrap an endless number of request in a batch. Batch body (multipart) h
 
 We would recommend a batch size of 50+ requests then tweak depending on environment and requests nature.
 
-The following example shows a way of creating of 700 items in a row using batches and queues:
+The following example shows a way of creating of 700 items in a row using batches and qeues:
 
 ```typescript
 import { Web, List, sp } from 'sp-pnp-js';
