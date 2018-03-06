@@ -104,7 +104,12 @@ interface IBatchCreationData {
   error: any;
 }
 
-const processBatch = async (list: List, itemEntityType: string, data: IBatchCreationData[], index = 0): Promise<IBatchCreationData[]> => {
+const processBatch = async (
+  list: List,
+  itemEntityType: string,
+  data: IBatchCreationData[],
+  index = 0
+): Promise<IBatchCreationData[]> => {
   // Size of a batch, should be tweaked for a package size, 25-50 or a bit more should work
   const batchSize = 50;
   if (data.length > index + 1) {
