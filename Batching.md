@@ -86,3 +86,87 @@ pnp.sp.web.lists.getByTitle("Tasks").items.usingCaching().inBatch(batch).get().t
 
 batch.execute().then(() => console.log("All done!"));
 ```
+
+## Large batch processing
+
+One can't wrap an endless number of request in a batch. Batch body (multipart) has its limitations. It's impossible to say a specific limit number of requests in a batch because it depends.
+
+We would recommend a batch size of 50+ requests then tweak depending on environment and requests nature.
+
+The following example shows a way of creating of 700 items in a row using batches and queues:
+
+```typescript
+import { Web, List, sp } from 'sp-pnp-js';
+
+interface IBatchCreationData {
+  item: any;
+  result: any;
+  error: any;
+}
+
+const processBatch = async (list: List, itemEntityType: string, data: IBatchCreationData[], index = 0): Promise<IBatchCreationData[]> => {
+  const batchSize = 50; // Size of a batch, should be tweaked for a package size, 25-50-a bit more should work
+  if (data.length > index + 1) {
+    let batch = sp.web.createBatch();
+    for (let len = index + batchSize; index < len && index < data.length; index += 1) {
+
+      let dataItem = data[index];
+
+      let success = (function(res) { // ES5 function is on purpose to bind executioning item
+        // Promise is resolved on batch is executed, no phisical request per item
+        this.result = res;
+      }).bind(dataItem);
+
+      let error = (function(err) { // ES5 function is on purpose to bind executioning item
+        // Promise rejected on batch is executed per item
+        // if err happened (e.g. payload contains an error)
+        this.error = err;
+      }).bind(dataItem);
+
+      // This is executed in batch, no individual requests
+      // yet the promise is resolved when batch data came back and is parsed with the library
+      list.items.inBatch(batch).add(dataItem.item, itemEntityType)
+        .then(success)
+        .catch(error);
+
+    }
+    console.log(`Processing (${index} of ${data.length})... `)
+    let result = await batch.execute(); // Executing batch of `batchSize`
+    // callback with process visualisation, e.i. progress bar tick
+    return await processBatch(list, itemEntityType, data, index);
+  } else {
+    return new Promise(r => r(data));
+  }
+};
+
+// Executing item creation
+(async () => {
+
+  let dummyItems: any[] = [];
+
+  // Just a dummy data
+  for (let i = 0; i < 700; i += 1) {
+    dummyItems.push({
+      Title: `Title ${i}`
+    });
+  }
+
+  dummyItems[1].NonExistingField = 'Should cause an error in second item';
+
+  const list = sp.web.getList(`${_spPageContextInfo.webServerRelativeUrl}/Lists/MyList`);
+  const entityType = await list.getListItemEntityTypeFullName();
+
+  let data: IBatchCreationData[] = dummyItems.map(dd => {
+    return {
+      item: dd,
+      result: null,
+      error: null
+    }
+  });
+
+  return await processBatch(list, entityType, data);
+
+})()
+  .then(console.log) // array of initial objects with creation results and error if any
+  .catch(console.log);
+```
