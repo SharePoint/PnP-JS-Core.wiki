@@ -105,19 +105,22 @@ interface IBatchCreationData {
 }
 
 const processBatch = async (list: List, itemEntityType: string, data: IBatchCreationData[], index = 0): Promise<IBatchCreationData[]> => {
-  const batchSize = 50; // Size of a batch, should be tweaked for a package size, 25-50-a bit more should work
+  // Size of a batch, should be tweaked for a package size, 25-50 or a bit more should work
+  const batchSize = 50;
   if (data.length > index + 1) {
     let batch = sp.web.createBatch();
     for (let len = index + batchSize; index < len && index < data.length; index += 1) {
 
       let dataItem = data[index];
 
-      let success = (function(res) { // ES5 function is on purpose to bind executioning item
+      let success = (function(res) {
+        // ES5 function is on purpose to bind executioning item
         // Promise is resolved on batch is executed, no phisical request per item
         this.result = res;
       }).bind(dataItem);
 
-      let error = (function(err) { // ES5 function is on purpose to bind executioning item
+      let error = (function(err) {
+        // ES5 function is on purpose to bind executioning item
         // Promise rejected on batch is executed per item
         // if err happened (e.g. payload contains an error)
         this.error = err;
