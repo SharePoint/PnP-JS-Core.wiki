@@ -248,7 +248,7 @@ What is said for User Fields is, in general, relevant to Lookup Fields:
 pnp.sp.web.lists.getByTitle("LookupFields").items.add({
     Title: Util.getGUID(),
     LookupFieldId: 2,       // allows a single lookup value
-    MuptiLookupFieldId: { 
+    MultiLookupFieldId: { 
         results: [ 1, 56 ]  // allows multiple lookup value
     }
 }).then(console.log).catch(console.log);
