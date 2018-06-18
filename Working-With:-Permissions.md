@@ -44,6 +44,11 @@ pnp.sp.web.getCurrentUserEffectivePermissions().then(perms => {
 
 Because the High and Low values in the BasePermission don't obviously mean anything you can use these methods along with the PermissionKind enumeration to check actual rights on the securable. These methods were introduced in version 2.0.3.
 
+Make sure to import PermissionKind Enum
+```TypeScript
+import { PermissionKind } from "@pnp/sp";
+```
+
 ```TypeScript
 pnp.sp.web.userHasPermissions("i:0#.f|membership|user@site.com", PermissionKind.ApproveItems).then(perms => {
 
