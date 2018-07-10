@@ -1,1 +1,1 @@
-Sharing is fucking caring! :O
+Sharing is caring!
